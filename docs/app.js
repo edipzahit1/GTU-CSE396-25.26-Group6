@@ -2113,25 +2113,6 @@ if (roiUnits && roiDefect && roiCost) {
     calculateROI(); // Trigger initial execution
 }
 
-// Contact form submissions
-const leadForm = document.getElementById('lead-form');
-const leadEmail = document.getElementById('lead-email');
-const leadSuccessMsg = document.getElementById('lead-success-msg');
-
-if (leadForm && leadEmail && leadSuccessMsg) {
-    leadForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const emailVal = leadEmail.value;
-        
-        // Hide standard inputs and display success confirmation
-        leadForm.style.display = 'none';
-        leadSuccessMsg.classList.remove('hidden');
-        
-        // Push serial log trace to indicate web API post coordination
-        appendTerminalLog('[REST API]', `POST /api/leads - Enregistered enterprise contact: ${emailVal}`, 'api');
-        appendTerminalLog('[SYSTEM]', 'Technical specification handbook PDF requested & scheduled for transmission.', 'info');
-    });
-}
 
 
 // ==========================================================================
@@ -2191,8 +2172,6 @@ window.addEventListener('DOMContentLoaded', () => {
         activeNav = 'simulation';
     } else if (page === 'team.html') {
         activeNav = 'team';
-    } else if (page === 'contact.html') {
-        activeNav = 'contact';
     } else if (page === 'index.html' || page === '') {
         activeNav = 'home';
     }
