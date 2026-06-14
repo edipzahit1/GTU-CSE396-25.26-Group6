@@ -1,0 +1,21 @@
+{
+  "serial_device": "/dev/ttyACM0",
+  "baud_rate": 115200,
+  "belt_speed_us": 1000,
+  "belt_direction": 0,
+  "queue_depth": 8,
+  "models_dir": "models",
+  "model_name": "cup_defect.keras",
+  "labels": ["defective", "non-defective"],
+  "defective_label": "defective",
+  "preprocessing": "none",
+  "threshold": 0.5,
+  "camera_index": 0,
+  "capture_width": 3280,
+  "capture_height": 2464,
+  "save_images": true,
+  "image_dir": "captures",
+  "log_path": "logs/inspection.jsonl",
+  "serial_timeout_sec": 0.1,
+  "startup_delay_sec": 2.0
+}

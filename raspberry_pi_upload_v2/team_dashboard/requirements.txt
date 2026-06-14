@@ -1,0 +1,10 @@
+opencv-python
+flask
+keras
+jax
+jaxlib
+pillow
+h5py
+numpy
+requests
+pyserial
