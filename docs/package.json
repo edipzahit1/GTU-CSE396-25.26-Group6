@@ -1,0 +1,17 @@
+{
+  "name": "edge-ai-qqc-showcase",
+  "version": "1.0.0",
+  "description": "Interactive Web Showcase for the Edge AI Automated Quality Control System",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx -y http-server -p 3000 -c-1"
+  },
+  "keywords": [
+    "edge-ai",
+    "quality-control",
+    "showcase",
+    "industrial-dashboard"
+  ],
+  "author": "Antigravity",
+  "license": "ISC"
+}

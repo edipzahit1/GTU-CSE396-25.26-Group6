@@ -1,0 +1,465 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{amsmath}
+\usepackage{fancyhdr}
+\usepackage{cite}
+
+% Design Tokens and Code Styling
+\definecolor{cybercyan}{HTML}{06b6d4}
+\definecolor{cybergreen}{HTML}{10b981}
+\definecolor{cyberrose}{HTML}{f43f5e}
+\definecolor{cyberamber}{HTML}{f59e0b}
+\definecolor{codegray}{rgb}{0.45,0.45,0.45}
+\definecolor{codeblue}{rgb}{0.1,0.2,0.6}
+\definecolor{codeback}{rgb}{0.97,0.97,0.99}
+
+\lstdefinestyle{cstyle}{
+    backgroundcolor=\color{codeback},
+    commentstyle=\color{codegray}\itshape,
+    keywordstyle=\color{codeblue}\bfseries,
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{cybercyan},
+    basicstyle=\ttfamily\small,
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=8pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=4,
+    frame=tb,
+    rulecolor=\color{lightgray},
+    language=C
+}
+\lstset{style=cstyle}
+
+% Custom environment for alerts
+\newenvironment{important}[1][IMPORTANT]{%
+    \medskip
+    \noindent\color{cyberrose}\textbf{#1:}\color{black}\ %
+    \begin{itshape}%
+}{%
+    \end{itshape}\medskip
+}
+\newenvironment{warning}[1][WARNING]{%
+    \medskip
+    \noindent\color{cyberamber}\textbf{#1:}\color{black}\ %
+    \begin{itshape}%
+}{%
+    \end{itshape}\medskip
+}
+
+% Page Setup
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{Group 6 -- Edge AI QQC System}
+\lhead{User Manual \& Technical Specs}
+\rfoot{Page \thepage}
+\lfoot{Version 1.1}
+
+\title{\textbf{Conveyor Belt -- Group 6 v1.1 \\ Edge AI Automated Quality Control System \\ User Manual \& Technical Documentation}}
+\author{
+  \textbf{Sultan Azize Kuru} (MOD-09 System Logic) \\
+  \textbf{Halit Batuhan Aslan} (MOD-02 Color Processing) \\
+  \textbf{Husniddin Ramazanov} (MOD-06 Conveyor Control) \\
+  \textbf{Abdullah Saglam} (MOD-03 Defect Detection) \\
+  \textbf{Enes Ersoy} (MOD-01 Image Acquisition) \\
+  \textbf{Qais Waseem M. Qasho'} (MOD-08 Sensor Interface) \\
+  \textbf{Edip Zahit G\"uney} (MOD-07 Sorting Actuator) \\
+  \textbf{Rabia \c{C}er\c{c}i} (MOD-04/05 Web Integration)
+}
+\date{June 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This document serves as the official User Manual and Technical Specifications Matrix for the \textit{Edge AI Automated Quality Control System} designed and implemented by Conveyor Belt Group 6. The system represents a synchronized, low-latency cyber-physical automation platform running visual quality diagnostics on 3D-printed manufacturing cubes. It integrates a Raspberry Pi 5 node running ONNX YOLOv8-OBB inference with an Arduino Uno co-processor responsible for real-time motor pulses, debounced infrared detection, and actuator servo redirection. Full hardware pinouts, communication protocol packet definitions, firmware listings, and installation/operational guides are provided herein. This v1.1 release includes expanded operational guidelines, calibration procedures, and a detailed analysis of edge cases with mitigation strategies.
+\end{abstract}
+
+\vspace{1cm}
+\begin{center}
+\textbf{Project Access Portals:} \\
+\vspace{0.2cm}
+\begin{tabular}{rl}
+    \textbf{GitHub Repository:} & \href{https://github.com/edipzahit1/GTU-CSE396-25.26-Group6.git}{github.com/edipzahit1/GTU-CSE396-25.26-Group6} \\
+    \textbf{Web Showcase:} & \href{https://cse-396-group6.netlify.app}{cse-396-group6.netlify.app} \\
+    \textbf{Demonstration Video:} & \href{https://youtu.be/jiiQA9Akq_w?si=5o4RODJlGqPGYiTo}{youtu.be/jiiQA9Akq_w} \\
+\end{tabular}
+\end{center}
+
+\newpage
+\tableofcontents
+\newpage
+
+\section{Introduction}
+\subsection{Project Scope and Goals}
+In modern high-speed manufacturing pipelines, local defect detection is a critical requirement to minimize assembly line yield losses. Traditional automated visual inspection systems rely on cloud-connected processing, which introduces latency overheads, data privacy concerns, and operational dependency on WAN links. 
+
+The \textit{Edge AI Automated Quality Control System} (Group 6 v1.1) addresses these limitations by performing sub-millisecond local YOLO neural network inference on a top-mounted Raspberry Pi 5 platform while coordinating NEMA 17 stepper propulsion, dual debounced infrared sensors, and sorting actuators on an Arduino Uno co-processor. The main objective is to inspect, classify, and physically sort 3D-printed plastic cubes into \textbf{Accepted} and \textbf{Rejected} bins at high throughput with local reliability.
+
+\subsection{Project Resources}
+For code repositories, live telemetry monitoring, and physical demonstrations, refer to the following project resource links:
+\begin{itemize}
+    \item \textbf{GitHub Repository (Source Code \& Firmware)}: \href{https://github.com/edipzahit1/GTU-CSE396-25.26-Group6.git}{https://github.com/edipzahit1/GTU-CSE396-25.26-Group6.git}
+    \item \textbf{Live Web Dashboard Showcase}: \href{https://cse-396-group6.netlify.app}{https://cse-396-group6.netlify.app}
+    \item \textbf{Physical Demonstration Video (YouTube)}: \href{https://youtu.be/jiiQA9Akq_w?si=5o4RODJlGqPGYiTo}{https://youtu.be/jiiQA9Akq_w?si=5o4RODJlGqPGYiTo}
+\end{itemize}
+
+\subsection{Physical Pipeline Operations Overview}
+The physical pipeline operates along a straight conveyor track structured as follows:
+\begin{enumerate}
+    \item \textbf{Propulsion}: A NEMA 17 stepper motor driven by a DRV8825 carrier board drives the belt forward.
+    \item \textbf{Detection 1}: A debounced Infrared obstacle sensor (IR Sensor 1) detects the arrival of a cube at the beginning of the belt, triggering state transition from \texttt{IDLE} to \texttt{CAPTURING}.
+    \item \textbf{Image Capture}: A Sony IMX708-based Raspberry Pi Camera Module v3 snaps a raw BGR top-view frame of the upper face of the cube.
+    \item \textbf{Preprocessing}: OpenCV performs region-of-interest (ROI) cropping, brightness checks, and color-consistency checks.
+    \item \textbf{Inference}: An Ultralytics YOLOv8-OBB model quantized to INT8 runs via ONNX Runtime to identify surface cracking or deformation.
+    \item \textbf{Detection 2}: A second Infrared sensor (IR Sensor 2) tracks the product arriving at the sorting gate.
+    \item \textbf{Actuation}: Based on the AI model result, an MG995 high-torque servo motor rotates a double-compartment sorting box to route the cube down the correct bin.
+    \item \textbf{Upstreaming}: Logs are sent over HTTP to a local Express REST API and displayed on a real-time web dashboard.
+\end{enumerate}
+
+\section{Hardware Architecture and Interface Specifications}
+\subsection{Processing Nodes Configuration}
+The system divides its control path into two main computational layers:
+\begin{itemize}
+    \item \textbf{Edge Computing CPU (Raspberry Pi 5, 8GB RAM)}: Handles OpenCV image preparation, ONNX YOLOv8 inference execution, HTTP client logging, and coordinates the state machine.
+    \item \textbf{Actuator and Sensor Microcontroller (Arduino Uno Rev3)}: Runs an interrupt-driven real-time polling loop to generate stepper pulses, debounce sensor inputs, and write hardware PWM commands to the servo.
+\end{itemize}
+
+\subsection{Wiring Schematic and Pinout Matrix}
+To prevent hardware conflicts and ensure electrical decoupling, the system wiring schematic must be strictly configured according to Table~\ref{tab:pinout}.
+
+\begin{table}[h]
+\centering
+\caption{System Pinout and Electrical Hookup Matrix}
+\label{tab:pinout}
+\begin{tabular}{lllll}
+\toprule
+\textbf{Sub-module} & \textbf{Component Pin} & \textbf{Controller Pin} & \textbf{Voltage / Rail} & \textbf{Notes} \\
+\midrule
+MOD-06 Motor & STEP & Arduino D3 & 5V Logic & DRV8825 Step Pin \\
+MOD-06 Motor & DIR & Arduino D2 & 5V Logic & DRV8825 Dir Pin \\
+MOD-06 Motor & ENABLE & Arduino D5 & 5V Logic & Active LOW Enable \\
+MOD-06 Motor & VMOT / GND & External PSU & 12V / 5A DC & Decoupled w/ 100$\mu$F Cap \\
+MOD-08 Sensor & IR OUT & Arduino D4 & 5V Logic & Ext Interrupt 0 (IR 1) \\
+MOD-07 Servo & PWM Signal & Arduino D9 & 5V Logic & MG995 PWM Signal (50Hz) \\
+MOD-07 Servo & VCC / GND & LM2596 Output & 5.0V DC & Adjusted from 12V rail \\
+MOD-01 Camera & CSI Interface & RPi 5 CSI Port & 3.3V Logic & Flat Ribbon Cable \\
+Serial Channel & USB Port & RPi 5 USB Hub & 5V (USB Bus) & Shared Serial Link \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Power Architecture Decoupling Requirements}
+\begin{important}
+\textbf{Critical Power Constraints}:
+The MG995 metal gear servo draws high transient currents (up to 1.2A under load) which can cause the Arduino's 5V rail to sag, inducing system resets or serial packet corruption.
+\begin{itemize}
+    \item \textbf{Do NOT} power the servo directly from the Arduino 5V pin.
+    \item Power the servo from an external LM2596 step-down buck converter connected to the main 12V power supply. The output voltage of the LM2596 must be calibrated to exactly 5.0V prior to connecting the servo.
+    \item Place a 100$\mu$F electrolytic capacitor across the servo VCC and GND pins to absorb current ripples.
+    \item Ensure a common ground link is connected between the external supply ground, the Arduino ground, and the Raspberry Pi ground.
+\end{itemize}
+\end{important}
+
+\section{Communication Protocol Specification}
+\subsection{Shared Serial Link Architecture}
+A single USB-to-UART serial interface link operates between the Raspberry Pi 5 and the Arduino Uno. Communication parameters are configured for:
+\begin{itemize}
+    \item \textbf{Baud Rate}: 115200 bps
+    \item \textbf{Data Bits}: 8
+    \item \textbf{Parity}: None
+    \item \textbf{Stop Bits}: 1
+\end{itemize}
+
+Since MOD-06 (Conveyor), MOD-07 (Servo), and MOD-08 (Sensor) all communicate over this single line, the System Logic module (MOD-09) on the Pi acts as the serial multiplexer. It reads incoming lines, decodes their prefixes, and dispatches them to appropriate handlers.
+
+\subsection{Command Packet Definitions}
+Commands are terminated by a newline character (\texttt{\textbackslash n}) and follow the packet format in Table~\ref{tab:packets}.
+
+\begin{table}[h]
+\centering
+\caption{Serial Packet Command Set}
+\label{tab:packets}
+\begin{tabular}{lll}
+\toprule
+\textbf{Command Packet} & \textbf{Sender} & \textbf{Description / Response} \\
+\midrule
+\texttt{BELT\_START\textbackslash n} & Raspberry Pi & Commands Arduino to activate stepper pulses. Returns \texttt{BELT\_OK\textbackslash n}. \\
+\texttt{BELT\_STOP\textbackslash n} & Raspberry Pi & Commands Arduino to halt stepper pulses immediately. Returns \texttt{BELT\_OK\textbackslash n}. \\
+\texttt{BELT\_SPEED:xxxx\textbackslash n} & Raspberry Pi & Sets pulse interval to \texttt{xxxx} microseconds. Returns \texttt{BELT\_OK\textbackslash n}. \\
+\texttt{BELT\_DIR:x\textbackslash n} & Raspberry Pi & Sets direction: \texttt{0} (Forward), \texttt{1} (Reverse). Returns \texttt{BELT\_OK\textbackslash n}. \\
+\texttt{SORT\_PASS\textbackslash n} & Raspberry Pi & Command servo to rotate to $0^\circ$ (Accept). Returns \texttt{SORT\_OK\textbackslash n}. \\
+\texttt{SORT\_REJECT\textbackslash n} & Raspberry Pi & Command servo to rotate to $90^\circ$ (Reject). Returns \texttt{SORT\_OK\textbackslash n}. \\
+\texttt{SORT\_READY\textbackslash n} & Arduino & Sent when the servo reaches its target bin location. \\
+\texttt{TRIGGER\textbackslash n} & Arduino & Sent when an object blocks the IR beam (Arrival detection). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Software Pipeline and Interface Declarations}
+\subsection{System Logic Interfaces}
+The core state machine transitions between five main operating states:
+\begin{enumerate}
+    \item \texttt{LOGIC\_STATE\_IDLE}: System is running the belt, awaiting IR trigger.
+    \item \texttt{LOGIC\_STATE\_CAPTURING}: Sensor triggered, Pi Cam capturing raw frame.
+    \item \texttt{LOGIC\_STATE\_DECIDING}: Processing OpenCV filter, running YOLOv8 ONNX inference.
+    \item \texttt{LOGIC\_STATE\_SORTING}: Decision made, command servo, wait for \texttt{SORT\_READY}.
+    \item \texttt{LOGIC\_STATE\_ERROR}: Error state entered upon timeout, serially dropped packets, or hardware stalls.
+\end{enumerate}
+
+C/C++ public API definitions for the system modules are declared in their respective headers. Listing 1 provides a sample interface of the core conveyor module.
+
+\begin{lstlisting}[style=cstyle, caption={Conveyor Propulsion Public Interface (conveyor\_control.h)}]
+#ifndef MODULE_CONVEYOR_H
+#define MODULE_CONVEYOR_H
+
+#include <stdint.h>
+#include <stdbool.h>
+
+typedef enum {
+    CONVEYOR_FORWARD = 0,
+    CONVEYOR_REVERSE = 1
+} conveyor_dir_t;
+
+typedef enum {
+    CONVEYOR_PI_OK = 0,
+    CONVEYOR_PI_ERR_INIT = -1,
+    CONVEYOR_PI_ERR_TIMEOUT = -4,
+    CONVEYOR_PI_ERR_SPEED_RANGE = -5
+} conveyor_pi_status_t;
+
+conveyor_pi_status_t conveyor_pi_init(int serial_fd);
+conveyor_pi_status_t conveyor_pi_start(uint16_t speed_us, conveyor_dir_t dir);
+conveyor_pi_status_t conveyor_pi_stop(void);
+conveyor_pi_status_t conveyor_pi_set_speed(uint16_t speed_us);
+conveyor_pi_status_t conveyor_pi_set_direction(conveyor_dir_t dir);
+
+#endif /* MODULE_CONVEYOR_H */
+\end{lstlisting}
+
+Listing 2 shows the public sensor interface wrapper for parsing Arduino triggers on the Pi side.
+
+\begin{lstlisting}[style=cstyle, caption={IR Sensor Interface Public Declarations (sensor\_interface.h)}]
+#ifndef MODULE_SENSOR_H
+#define MODULE_SENSOR_H
+
+#include <stdint.h>
+#include <stdbool.h>
+
+typedef struct {
+    uint32_t event_id;
+    uint64_t timestamp_us;
+} sensor_event_t;
+
+typedef void (*sensor_trigger_cb_t)(const sensor_event_t *event);
+
+typedef enum {
+    SENSOR_PI_OK = 0,
+    SENSOR_PI_ERR_INIT = -1,
+    SENSOR_PI_ERR_NULL_PTR = -3
+} sensor_pi_status_t;
+
+sensor_pi_status_t sensor_pi_init(int serial_fd);
+sensor_pi_status_t sensor_pi_set_callback(sensor_trigger_cb_t cb);
+sensor_pi_status_t sensor_pi_process_message(const char *message);
+
+#endif /* MODULE_SENSOR_H */
+\end{lstlisting}
+
+\section{Installation and Setup Guide}
+\subsection{Arduino Firmware Compilation}
+To compile and upload the controller firmware:
+\begin{enumerate}
+    \item Install the Arduino IDE or \texttt{arduino-cli}.
+    \item Connect the Arduino Uno Rev3 to your host computer via a USB cable.
+    \item Create a sketch, copy the source file, and set the board type to \textbf{Arduino Uno}.
+    \item Set the target serial port (e.g., \texttt{COM3} on Windows or \texttt{/dev/ttyACM0} on Linux).
+    \item Click \textbf{Verify} and then \textbf{Upload}.
+\end{enumerate}
+
+\subsection{Raspberry Pi Environment Configuration}
+To configure the Raspberry Pi 5 node, clone the repository and execute the setup steps:
+\begin{verbatim}
+# Update package lists
+sudo apt update && sudo apt upgrade -y
+
+# Install core build dependencies
+sudo apt install build-essential cmake pkg-config -y
+
+# Install OpenCV libraries
+sudo apt install libopencv-dev -y
+
+# Install ONNX Runtime (C++ SDK)
+wget https://github.com/microsoft/onnxruntime/releases/download/v1.16.3/
+onnxruntime-linux-aarch64-1.16.3.tgz
+tar -xvzf onnxruntime-linux-aarch64-1.16.3.tgz
+sudo cp -r onnxruntime/include/* /usr/local/include/
+sudo cp onnxruntime/lib/libonnxruntime.so* /usr/local/lib/
+sudo ldconfig
+\end{verbatim}
+
+\subsection{Camera Calibration and Physical Alignment}
+The YOLOv8-OBB model relies on a standardized perspective to run detection accurately.
+\begin{enumerate}
+    \item Mount the Raspberry Pi Camera Module v3 exactly $15\text{ cm}$ vertically above the center-point of the belt where cubes trigger the photo capture.
+    \item Use a spirit level to ensure the camera lens is perfectly parallel to the conveyor belt plane, minimizing perspective skew.
+    \item Set up a dark matte backing or non-reflective tape directly beneath the camera view sector to prevent belt reflections from skewing boundary segmentations.
+    \item Execute the test calibration utility:
+    \begin{verbatim}
+    ./system_calibrate --camera-test
+    \end{verbatim}
+    Verify that the captured frame contains the entire upper face of the test cube, centered within a $640\times640$ bounding box.
+\end{enumerate}
+
+\subsection{OpenCV Preprocessing Configuration and HSL Tuning}
+The system crops the image to a Region of Interest (ROI) and filters based on color thresholds.
+\begin{enumerate}
+    \item Edit the configuration file \texttt{config.json} to adjust OpenCV color values matching your physical cubes:
+    \begin{verbatim}
+    "roi_x": 120, "roi_y": 120, "roi_width": 400, "roi_height": 400,
+    "hue_min": 10, "hue_max": 25, "sat_min": 50, "val_min": 50
+    \end{verbatim}
+    \item Adjust the thresholds to isolate the cube's top surface. A failure to calibrate HSL ranges will result in the preprocessing stage rejecting the image as an empty frame.
+\end{enumerate}
+
+\subsection{Local Dashboard Hosting}
+To launch the telemetry REST API and front-end dashboard, execute:
+\begin{verbatim}
+# Navigate to web directory
+cd web-dashboard
+
+# Install Node modules
+npm install
+
+# Start the dev server in bypassed execution mode (port 3000)
+npm run dev
+\end{verbatim}
+Access the page at \texttt{http://localhost:3000} in any browser.
+
+\section{Operational Procedures}
+\subsection{Startup Checklist}
+Before powering the system:
+\begin{enumerate}
+    \item Verify that the LM2596 buck converter is outputting exactly 5.0V.
+    \item Ensure all common grounds (Power Supply, Arduino, Pi) are connected.
+    \item Confirm the USB link between the Raspberry Pi and the Arduino is active.
+    \item Ensure the NEMA 17 belt track is clear of debris and the belt tension is firm.
+    \item Confirm that the YOLOv8 ONNX model file exists at the configured path on the Raspberry Pi.
+\end{enumerate}
+
+\subsection{Step-by-Step System Operations}
+\begin{enumerate}
+    \item \textbf{Initialize the Microcontroller}: Power up the Arduino Uno by inserting the serial USB cable into the Raspberry Pi. The on-board LED will flash three times, indicating the internal bootloader has handed execution over to the firmware.
+    \item \textbf{Start the Backend Daemon}: On the Raspberry Pi, launch the pipeline executable:
+    \begin{verbatim}
+    sudo ./edge_ai_qqc_daemon --config config.json
+    \end{verbatim}
+    The terminal will print \texttt{[INFO] Serial Handshake Successful} and query current status.
+    \item \textbf{Launch Conveyor}: Trigger conveyor motion using the terminal console input or through the dashboard control panel.
+    \item \textbf{Deploy Cubes}: Place 3D-printed test cubes on the conveyor belt input track. Ensure spacing is at least $10\text{ cm}$ between cubes.
+\end{enumerate}
+
+\subsection{Interpret Live Diagnostics and Stats}
+During runtime, check the live dashboard metrics:
+\begin{itemize}
+    \item \textbf{Total Inspected}: The total number of items parsed.
+    \item \textbf{Defects Detected}: Accumulates when a cube registers a confidence above \texttt{0.50f} for a surface defect.
+    \item \textbf{Yield Success Rate}: Target should exceed \textbf{92\%} under normal conditions. It turns red if it drops below \textbf{92\%} to indicate anomalies.
+    \item \textbf{Avg Inference Time}: Displays the ONNX GPU/CPU execution latency in milliseconds.
+\end{itemize}
+
+\subsection{Troubleshooting Guide}
+\begin{itemize}
+    \item \textbf{Issue: Conveyor belt stutters or stalls}:
+        \textit{Remedy}: Check if the motor current limit VREF is adjusted correctly (~700mV). Ensure the VMOT rail capacitor (100$\mu$F) is present and the 12V PSU is outputting sufficient current.
+    \item \textbf{Issue: Servo does not rotate when cube passes IR Sensor 2}:
+        \textit{Remedy}: Verify the LM2596 output voltage. Check if \texttt{SORT\_READY} has been parsed in the log terminal. Ensure common grounds are tied.
+    \item \textbf{Issue: Serial Communication timeout}:
+        \textit{Remedy}: Confirm that the baud rate is set to 115200 on both sides. Unplug and replug the USB link to reset the serial node.
+\end{itemize}
+
+\section{Edge Cases and Mitigation Strategies}
+\subsection{Ambient Lighting and Contrast Variance}
+\textbf{Symptom}: YOLOv8 confidence scores drop drastically or OpenCV fails to isolate the cube Region of Interest (ROI) during high-sunlight hours or localized shadowing.
+\begin{itemize}
+    \item \textbf{Impact}: Normal cubes are categorized as defective due to false shadow lines, or the camera fails to trigger visual analysis, causing cubes to pass unsorted.
+    \item \textbf{Mitigation}:
+    \begin{enumerate}
+        \item Install a physical light-shielding shroud (opaque enclosure box) over the camera section.
+        \item Equip the enclosure with a constant-brightness white LED ring light directed at the belt.
+        \item Enable automatic gain control (AGC) bounds in the Pi camera configuration, fixing exposure times (\texttt{exposure\_time=12000}) to prevent light compensation flickering.
+    \end{enumerate}
+\end{itemize}
+
+\subsection{Stepper Motor Step Slippage}
+\textbf{Symptom}: The conveyor belt moves at inconsistent speeds or slips under load, causing cubes to miss the physical capture or sorting window.
+\begin{itemize}
+    \item \textbf{Impact}: The image is captured late (cube is partially out of frame), or the sorting gate swings when the cube has already passed or before it arrives.
+    \item \textbf{Mitigation}:
+    \begin{enumerate}
+        \item Calibrate the DRV8825 stepper driver current limit by adjusting the on-board potentiometer. Measure $V_{REF}$ using a multimeter and set it to $0.75\text{V}$ (for a $1.5\text{A}$ rated NEMA 17 motor).
+        \item Verify the belt tensioner mechanism. Adjust the end pulley screw until there is a deflection of no more than $3\text{ mm}$ when applying light pressure to the center of the belt track.
+        \item Decrease stepper acceleration limits in the Arduino firmware to prevent sudden torque spikes.
+    \end{enumerate}
+\end{itemize}
+
+\subsection{Infrared Sensor Debouncing and Optical Interference}
+\textbf{Symptom}: IR Sensor 1 or 2 registers false trigger pulses without any physical objects present.
+\begin{itemize}
+    \item \textbf{Impact}: The Raspberry Pi triggers empty photo captures, logging false runs on the dashboard, or the sorting servo engages prematurely.
+    \item \textbf{Mitigation}:
+    \begin{enumerate}
+        \item \textbf{Physical Shielding}: Ambient sunlight or overhead fluorescent lights emit IR wavelengths that flood the receiver diode. Place a dark paper shroud around the IR sensor casing to block oblique light paths.
+        \item \textbf{Hardware Filter}: Place a $0.1\mu\text{F}$ ceramic capacitor parallel to the sensor's signal output and ground pins to absorb high-frequency electrical noise.
+        \item \textbf{Software Hysteresis}: Configure an interrupt lock-out timer in the Arduino code. Discard any triggers that occur within $300\text{ ms}$ of the preceding valid trigger.
+    \end{enumerate}
+\end{itemize}
+
+\subsection{Serial Buffer Overflow and Packet Desynchronization}
+\textbf{Symptom}: The Arduino command parser halts, stops responding to serial calls, or executes actions with an increasing delay.
+\begin{itemize}
+    \item \textbf{Impact}: Cubes pass through without triggering the actuator due to backlogged packets.
+    \item \textbf{Mitigation}:
+    \begin{enumerate}
+        \item Implement a strict request-response handshake architecture. The Raspberry Pi must not send subsequent command packets (e.g. \texttt{SORT\_PASS}) until it receives a confirmation string (\texttt{BELT\_OK} or \texttt{SORT\_OK}) from the previous command.
+        \item Clear the Arduino serial input buffer if no terminating newline character (\texttt{\textbackslash n}) is received within a $100\text{ ms}$ window.
+        \item In the Arduino interrupt routine, keep instructions brief; parse inputs on the main loop rather than inside ISRs to prevent missing incoming serial characters.
+    \end{enumerate}
+\end{itemize}
+
+\subsection{Motion Blur and Frame Synchronization}
+\textbf{Symptom}: The captured images are blurry, resulting in YOLO orientation-detection failures.
+\begin{itemize}
+    \item \textbf{Impact}: Bounding box predictions are skewed, yielding false rejection triggers.
+    \item \textbf{Mitigation}:
+    \begin{enumerate}
+        \item Maintain a complete conveyor stop cycle during imaging. Upon receiving the \texttt{TRIGGER} packet, the Pi must immediately send \texttt{BELT\_STOP}, wait $150\text{ ms}$ for the physical vibration to settle, capture the camera frame, and then restart the belt.
+        \item If continuous movement is required, increase illumination levels and configure the camera shutter speed to a very low duration ($\leq 1/2000\text{ s}$).
+    \end{enumerate}
+\end{itemize}
+
+\subsection{Power Sags and Common Ground Loops}
+\textbf{Symptom}: Random controller resets occur during servo rotation, or serial packets get corrupted during motor acceleration.
+\begin{itemize}
+    \item \textbf{Impact}: Entire system crashes and enters the \texttt{LOGIC\_STATE\_ERROR} loop, requiring manual reset.
+    \item \textbf{Mitigation}:
+    \begin{enumerate}
+        \item Keep logic power paths isolated. Provide power to the Raspberry Pi 5 from its dedicated 27W USB-C PSU. Provide power to the Arduino via its USB connector linked to the Pi.
+        \item Run all motor and servo current loads from a dedicated 12V industrial power rail, stepping down to 5V via a high-efficiency buck converter for the servo.
+        \item Tie all grounds at a single point (star configuration) to prevent common ground loops.
+    \end{enumerate}
+\end{itemize}
+
+\end{document}

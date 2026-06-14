@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Edge AI Automated Quality Control System - Real-time edge computing and AI visual inspection on 3D-printed manufacturing cubes.">
+    <title>Conveyor Belt - Group 6 - Edge AI Automated Quality Control System</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased overflow-x-hidden">
+
+    <!-- Glowing Background Orbs -->
+    <div class="fixed top-0 left-1/4 w-[500px] h-[500px] bg-cyan-500/10 rounded-full blur-[120px] -z-10 pointer-events-none"></div>
+    <div class="fixed bottom-0 right-1/4 w-[600px] h-[600px] bg-emerald-500/5 rounded-full blur-[150px] -z-10 pointer-events-none"></div>
+
+    <!-- Sidebar Layout -->
+    <div class="sidebar-layout">
+        <!-- Left Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-nav-container w-full space-y-8">
+                <div class="sidebar-logo">
+                    <span class="text-emerald-400 font-mono font-bold tracking-wider">Edge-AI</span>
+                    <span class="px-2 py-0.5 rounded text-[9px] font-semibold bg-slate-800 text-slate-400 tracking-wider font-sans">G6</span>
+                </div>
+                
+                <nav class="sidebar-nav">
+                    <a href="index.html" class="sidebar-link active-nav" data-nav="home">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                        </svg>
+                        <span>Home</span>
+                    </a>
+                    <a href="technical.html" class="sidebar-link" data-nav="technical">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                        <span>Technical Info</span>
+                    </a>
+                    <a href="simulation.html" class="sidebar-link" data-nav="simulation">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <span>Simulation</span>
+                    </a>
+                    <a href="team.html" class="sidebar-link" data-nav="team">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                        </svg>
+                        <span>Our Team</span>
+                    </a>
+                    <a href="contact.html" class="sidebar-link" data-nav="contact">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                        </svg>
+                        <span>Contact Us</span>
+                    </a>
+                </nav>
+            </div>
+            
+            <div class="sidebar-footer space-y-3">
+                <div class="flex items-center space-x-2 bg-slate-900/80 border border-slate-800 rounded-full px-3 py-1.5 justify-center">
+                    <span class="relative flex h-1.5 w-1.5">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500"></span>
+                    </span>
+                    <span class="text-[9px] font-semibold text-emerald-400 font-mono tracking-wider">ENTERPRISE ACTIVE</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Viewport -->
+        <main class="main-content">
+
+        <!-- 1. The Marketing Hero Section -->
+        <section id="hero" class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center min-h-[75vh] py-6 scroll-mt-24">
+            <div class="lg:col-span-6 space-y-6">
+                <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full border border-emerald-500/20 bg-emerald-950/30 text-emerald-400 text-xs font-mono tracking-wide">
+                    <span>⚡ ENTERPRISE GRADE</span>
+                    <span>•</span>
+                    <span>🧠 EDGE-AI QUALITY CONTROL</span>
+                </div>
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
+                    Zero-Latency Flaw Detection. <br>
+                    <span class="text-gradient-emerald">Absolute Precision.</span>
+                </h1>
+                <p class="text-lg text-slate-400 leading-relaxed max-w-xl">
+                    Stop defective products before they cost you clients. Deploy fully autonomous, Edge-AI vision inspection directly onto your existing assembly lines—zero cloud dependency required.
+                </p>
+                <div class="flex flex-wrap gap-4 pt-2">
+                    <a href="https://youtu.be/jiiQA9Akq_w?si=5o4RODJlGqPGYiTo" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-lg btn-primary-glow font-bold text-slate-950 transition-all flex items-center space-x-2 shadow-lg shadow-emerald-500/10">
+                        <span>Watch Demo Video</span>
+                        <svg class="w-4 h-4 text-slate-950 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </a>
+                    <a href="#roi-calculator" class="px-6 py-3 rounded-lg btn-secondary-outline font-semibold transition-all">
+                        Calculate Your Factory's ROI
+                    </a>
+                </div>
+                <!-- Trust readouts -->
+                <div class="flex items-center space-x-6 text-xs font-mono text-slate-500 pt-4 border-t border-slate-900">
+                    <div class="flex items-center space-x-2">
+                        <svg class="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                        </svg>
+                        <span>LOCAL INFERENCE</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <svg class="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                        <span>SUB-MILLISECOND TRIGGER</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cinematic 3D Glass Assembly Line Rendering Visual -->
+            <div class="lg:col-span-6 flex justify-center items-center">
+                <div class="w-full max-w-[500px] aspect-square relative bg-slate-950/20 border border-slate-800/40 rounded-3xl p-4 overflow-hidden shadow-2xl flex items-center justify-center">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-emerald-500/5 via-transparent to-transparent pointer-events-none"></div>
+                    <svg class="w-full h-full" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="neon-glow" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#10b981" stop-opacity="0.8" />
+                                <stop offset="100%" stop-color="#06b6d4" stop-opacity="0.2" />
+                            </linearGradient>
+                            <linearGradient id="laser-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#10b981" stop-opacity="0" />
+                                <stop offset="50%" stop-color="#10b981" stop-opacity="0.4" />
+                                <stop offset="100%" stop-color="#10b981" stop-opacity="0.8" />
+                            </linearGradient>
+                            <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+                                <feGaussianBlur stdDeviation="6" result="blur" />
+                                <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                            </filter>
+                        </defs>
+                        <!-- Grid Background -->
+                        <g stroke="rgba(255, 255, 255, 0.015)" stroke-width="1">
+                            <path d="M 0,250 L 500,0 M 0,300 L 500,50 M 0,350 L 500,100 M 0,400 L 500,150 M 0,450 L 500,200" />
+                            <path d="M 0,250 L 500,500 M 0,200 L 500,450 M 0,150 L 500,400 M 0,100 L 500,350 M 0,50 L 500,300" />
+                        </g>
+                        <!-- Rails -->
+                        <path d="M 80,320 L 420,150" stroke="#1e293b" stroke-width="4" stroke-linecap="round" />
+                        <path d="M 80,320 L 420,150" stroke="rgba(6, 182, 212, 0.15)" stroke-width="1" filter="url(#glow)" />
+                        <polygon points="90,325 410,165 410,180 90,340" fill="rgba(15, 23, 42, 0.6)" stroke="rgba(255, 255, 255, 0.03)" />
+                        <path d="M 90,340 L 430,170" stroke="#334155" stroke-width="6" stroke-linecap="round" />
+                        <path d="M 90,340 L 430,170" stroke="rgba(16, 185, 129, 0.25)" stroke-width="2" filter="url(#glow)" />
+                        <!-- Floating Glass Cube -->
+                        <g class="floating-glass-box" transform="translate(10, -5)">
+                            <ellipse cx="250" cy="270" rx="35" ry="15" fill="rgba(5, 5, 6, 0.6)" filter="blur(5px)" />
+                            <!-- Top Face -->
+                            <polygon points="250,185 295,205 250,225 205,205" fill="rgba(255, 255, 255, 0.08)" stroke="rgba(255, 255, 255, 0.2)" stroke-width="1.5" />
+                            <!-- Left Face -->
+                            <polygon points="205,205 250,225 250,275 205,255" fill="rgba(6, 182, 212, 0.1)" stroke="rgba(6, 182, 212, 0.3)" stroke-width="1.5" />
+                            <!-- Right Face -->
+                            <polygon points="250,225 295,205 295,255 250,275" fill="rgba(16, 185, 129, 0.12)" stroke="rgba(16, 185, 129, 0.3)" stroke-width="1.5" />
+                            <!-- Core -->
+                            <polygon points="250,210 270,220 250,230 230,220" fill="rgba(16, 185, 129, 0.6)" filter="url(#glow)" />
+                            <line x1="250" y1="230" x2="250" y2="255" stroke="#10b981" stroke-width="1.5" filter="url(#glow)" />
+                        </g>
+                        <!-- Scanner Arch -->
+                        <path d="M 170,280 L 170,160 C 170,110 330,110 330,160 L 330,200" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="8" stroke-linecap="round" />
+                        <path d="M 170,280 L 170,160 C 170,110 330,110 330,160 L 330,200" fill="none" stroke="rgba(16, 185, 129, 0.25)" stroke-width="2" filter="url(#glow)" />
+                        <!-- Scanner Beam -->
+                        <g class="holo-scanner-beam">
+                            <polygon points="172,160 328,160 350,270 150,270" fill="url(#laser-grad)" style="mix-blend-mode: screen;" />
+                            <line x1="172" y1="160" x2="328" y2="160" stroke="#10b981" stroke-width="3.5" filter="url(#glow)" />
+                        </g>
+                        <!-- Floating HUD -->
+                        <g transform="translate(60, 80)">
+                            <rect x="0" y="0" width="115" height="38" rx="6" fill="rgba(15, 23, 42, 0.85)" stroke="rgba(6, 182, 212, 0.25)" stroke-width="1" />
+                            <circle cx="15" cy="19" r="3" fill="#06b6d4" filter="url(#glow)" />
+                            <text x="28" y="17" fill="#e2e8f0" font-family="monospace" font-size="9" font-weight="bold">AI ACTIVE</text>
+                            <text x="28" y="28" fill="#94a3b8" font-family="monospace" font-size="8">FPS: 120.4</text>
+                        </g>
+                        <g transform="translate(320, 90)">
+                            <rect x="0" y="0" width="125" height="38" rx="6" fill="rgba(15, 23, 42, 0.85)" stroke="rgba(16, 185, 129, 0.25)" stroke-width="1" />
+                            <path d="M 12,19 L 16,23 L 24,14" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            <text x="32" y="17" fill="#e2e8f0" font-family="monospace" font-size="9" font-weight="bold">QUALITY PASS</text>
+                            <text x="32" y="28" fill="#94a3b8" font-family="monospace" font-size="8">CONFIDENCE: 99.4%</text>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. The Pain vs. Solution Matrix -->
+        <section id="features" class="space-y-8 scroll-mt-24 observer-fade">
+            <div class="text-center max-w-2xl mx-auto space-y-2">
+                <span class="text-xs font-mono font-bold text-emerald-400 tracking-wider">WHY AUTOMATED QC MATTERS</span>
+                <h2 class="text-3xl font-extrabold tracking-tight text-white">The Cost of Manual QA vs. Edge-AI Automation</h2>
+                <p class="text-slate-400 text-sm">
+                    Manual oversight is slow, human inspectors fatigue, and cloud-hosted APIs fail during network dropouts. Here is how local automation protects your output.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Left Column (The Pain - soft Crimson) -->
+                <div class="glass-card p-8 rounded-2xl card-pain space-y-6">
+                    <div class="flex items-center space-x-3 border-b border-rose-950/20 pb-4">
+                        <div class="w-10 h-10 rounded-lg bg-rose-950/20 border border-rose-500/25 flex items-center justify-center">
+                            <svg class="w-5 h-5 text-rose-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-white uppercase tracking-wider">Manual Oversight Costs</h3>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="matrix-sub-box">
+                            <h4 class="text-sm font-bold text-rose-400 flex items-center space-x-2 mb-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
+                                <span>Human Error & Fatigue</span>
+                            </h4>
+                            <p class="text-xs text-slate-400 pl-3.5 leading-relaxed">
+                                Traditional QA teams miss subtle surface finish anomalies over long shifts, leading to critical escapes.
+                            </p>
+                        </div>
+                        <div class="matrix-sub-box">
+                            <h4 class="text-sm font-bold text-rose-400 flex items-center space-x-2 mb-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
+                                <span>Costly Scrap Batches</span>
+                            </h4>
+                            <p class="text-xs text-slate-400 pl-3.5 leading-relaxed">
+                                Catching a defect at the end of the day means discarding an entire warehouse run of manufactured products.
+                            </p>
+                        </div>
+                        <div class="matrix-sub-box">
+                            <h4 class="text-sm font-bold text-rose-400 flex items-center space-x-2 mb-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
+                                <span>Cloud Bottlenecks</span>
+                            </h4>
+                            <p class="text-xs text-slate-400 pl-3.5 leading-relaxed">
+                                Standard cloud AI systems stall when internet latency dips, forcing you to slow or halt production lines.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column (The Solution - Electric Green) -->
+                <div class="glass-card p-8 rounded-2xl card-solution space-y-6">
+                    <div class="flex items-center space-x-3 border-b border-emerald-950/20 pb-4">
+                        <div class="w-10 h-10 rounded-lg bg-emerald-950/20 border border-emerald-500/25 flex items-center justify-center">
+                            <svg class="w-5 h-5 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-white uppercase tracking-wider">Automated Edge Precision</h3>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="matrix-sub-box">
+                            <h4 class="text-sm font-bold text-emerald-400 flex items-center space-x-2 mb-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                                <span>24/7 Unforgiving Precision</span>
+                            </h4>
+                            <p class="text-xs text-slate-400 pl-3.5 leading-relaxed">
+                                Continuous machine-learning models never sleep, catching microscopic structural deviations at linespeed.
+                            </p>
+                        </div>
+                        <div class="matrix-sub-box">
+                            <h4 class="text-sm font-bold text-emerald-400 flex items-center space-x-2 mb-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                                <span>Instant Mechanical Isolation</span>
+                            </h4>
+                            <p class="text-xs text-slate-400 pl-3.5 leading-relaxed">
+                                Defects are instantly routed to reject bins the exact millisecond they are detected by the actuator gate.
+                            </p>
+                        </div>
+                        <div class="matrix-sub-box">
+                            <h4 class="text-sm font-bold text-emerald-400 flex items-center space-x-2 mb-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                                <span>100% Local Processing</span>
+                            </h4>
+                            <p class="text-xs text-slate-400 pl-3.5 leading-relaxed">
+                                Runs entirely at the physical edge on rugged hardware with absolute zero downtime, protected from network outages.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Core Enterprise Capabilities (Feature Grid) -->
+        <section id="capabilities" class="space-y-8 scroll-mt-24 observer-fade">
+            <div class="text-center max-w-2xl mx-auto space-y-2">
+                <span class="text-xs font-mono font-bold text-emerald-400 tracking-wider">PRODUCT ARCHITECTURE</span>
+                <h2 class="text-3xl font-extrabold tracking-tight text-white">Enterprise Capabilities</h2>
+                <p class="text-slate-400 text-sm">
+                    A fully-integrated local quality stack combining camera array, localized YOLOv8 neural network, and microsecond actuator switches.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Feature 1 -->
+                <div class="glass-card p-6 border border-slate-800 bg-slate-900/10 rounded-2xl space-y-3 relative overflow-hidden group">
+                    <div class="w-10 h-10 rounded-lg bg-emerald-950/40 border border-emerald-500/20 text-emerald-400 flex items-center justify-center relative z-10">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-sm font-bold text-slate-200 relative z-10">YOLO-Powered Edge Intelligence</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed relative z-10">
+                        Real-time deep learning trained explicitly to identify surface texture finish flaws, top-edge deformations, missing materials, and structural warping from top-down matrices.
+                    </p>
+                    <svg class="capability-watermark" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                    </svg>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="glass-card p-6 border border-slate-800 bg-slate-900/10 rounded-2xl space-y-3 relative overflow-hidden group">
+                    <div class="w-10 h-10 rounded-lg bg-emerald-950/40 border border-emerald-500/20 text-emerald-400 flex items-center justify-center relative z-10">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-sm font-bold text-slate-200 relative z-10">Microsecond Hardware Coordination</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed relative z-10">
+                        Seamless hardware-level synchronization. Ultra-accurate infrared arrival sensors instantly trigger high-speed camera modules, backed by robust physical stepper and servo motor isolation barriers.
+                    </p>
+                    <svg class="capability-watermark" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="glass-card p-6 border border-slate-800 bg-slate-900/10 rounded-2xl space-y-3 relative overflow-hidden group">
+                    <div class="w-10 h-10 rounded-lg bg-emerald-950/40 border border-emerald-500/20 text-emerald-400 flex items-center justify-center relative z-10">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+                        </svg>
+                    </div>
+                    <h3 class="text-sm font-bold text-slate-200 relative z-10">Advanced Dynamic Profiling</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed relative z-10">
+                        Swap product lines effortlessly. The system allows operators to calibrate acceptable brightness, dimension tolerances, and target color profile offsets on the fly for complete manufacturing agility.
+                    </p>
+                    <svg class="capability-watermark" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+                    </svg>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="glass-card p-6 border border-slate-800 bg-slate-900/10 rounded-2xl space-y-3 relative overflow-hidden group">
+                    <div class="w-10 h-10 rounded-lg bg-emerald-950/40 border border-emerald-500/20 text-emerald-400 flex items-center justify-center relative z-10">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 002 2h2a2 2 0 002-2z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-sm font-bold text-slate-200 relative z-10">Unified Live Telemetry Hub</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed relative z-10">
+                        Keep your entire facility floor visible. Local telemetry data streams continuously into lightweight, lightning-fast analytics dashboards tracking yield rates, success trends, and system health.
+                    </p>
+                    <svg class="capability-watermark" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 002 2h2a2 2 0 002-2z" />
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Interactive ROI Calculator -->
+        <section id="roi-calculator" class="space-y-8 scroll-mt-24 observer-fade">
+            <div class="text-center max-w-2xl mx-auto space-y-2">
+                <span class="text-xs font-mono font-bold text-emerald-400 tracking-wider">FINANCIAL METRICS</span>
+                <h2 class="text-3xl font-extrabold tracking-tight text-white">Calculate Your Factory's ROI</h2>
+                <p class="text-slate-400 text-sm">
+                    Enter your factory specifications below to dynamically estimate the annual scrap cost savings and system payback timeline.
+                </p>
+            </div>
+
+            <div class="glass-card p-6 md:p-10 rounded-3xl border border-slate-800/80 bg-slate-900/5 relative overflow-hidden shadow-2xl">
+                <div class="absolute top-0 right-0 w-80 h-80 bg-emerald-500/5 rounded-full blur-[100px] pointer-events-none"></div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Sliders inputs (lg:col-span-7) -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <!-- Slider 1 -->
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-sm">
+                                <label for="roi-units" class="font-medium text-slate-300">Average Units Produced per Day</label>
+                                <span class="font-mono text-emerald-400 font-bold" id="val-roi-units">15,000</span>
+                            </div>
+                            <div class="roi-slider-container">
+                                <input type="range" id="roi-units" min="1000" max="50000" step="1000" value="15000">
+                            </div>
+                        </div>
+
+                        <!-- Slider 2 -->
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-sm">
+                                <label for="roi-defect" class="font-medium text-slate-300">Current Estimated Defect Rate</label>
+                                <span class="font-mono text-emerald-400 font-bold" id="val-roi-defect">3.5%</span>
+                            </div>
+                            <div class="roi-slider-container">
+                                <input type="range" id="roi-defect" min="0.5" max="10" step="0.1" value="3.5">
+                            </div>
+                        </div>
+
+                        <!-- Slider 3 -->
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-sm">
+                                <label for="roi-cost" class="font-medium text-slate-300">Cost per Scrap Product ($)</label>
+                                <span class="font-mono text-emerald-400 font-bold" id="val-roi-cost">$12</span>
+                            </div>
+                            <div class="roi-slider-container">
+                                <input type="range" id="roi-cost" min="1" max="100" step="1" value="12">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Outputs Display (lg:col-span-5) -->
+                    <div class="lg:col-span-5 bg-slate-950/80 border border-slate-800/80 rounded-2xl p-6 md:p-8 space-y-6 shadow-lg">
+                        <div class="space-y-1">
+                            <span class="text-[10px] font-mono text-slate-500 font-semibold tracking-widest uppercase">Estimated Annual Waste Saved</span>
+                            <div class="roi-output-val" id="out-roi-saved">$181,952</div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4 pt-4 border-t border-slate-900">
+                            <div class="space-y-1">
+                                <span class="text-[10px] font-mono text-slate-500 font-semibold tracking-widest uppercase">Yield Increase</span>
+                                <div class="text-xl font-bold font-mono text-slate-200" id="out-roi-yield">+3.3%</div>
+                            </div>
+                            <div class="space-y-1">
+                                <span class="text-[10px] font-mono text-slate-500 font-semibold tracking-widest uppercase">System Payback</span>
+                                <div class="text-xl font-bold font-mono text-emerald-400" id="out-roi-payback">1.6 Months</div>
+                            </div>
+                        </div>
+                        
+                        <div class="text-[10px] text-slate-500 font-mono leading-relaxed pt-2">
+                            *Payback calculated based on an estimated system deployment and commissioning cost of $25,000. Defect resolution efficiency modeled at 95.0%.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+        <!-- 6. Rugged Hardware Architecture (Enterprise Trust Section) -->
+        <section id="rugged-hardware" class="space-y-8 scroll-mt-24 observer-fade">
+            <div class="text-center max-w-2xl mx-auto space-y-2">
+                <span class="text-xs font-mono font-bold text-emerald-400 tracking-wider">INDUSTRIAL HARDWARE STANDARDS</span>
+                <h2 class="text-3xl font-extrabold tracking-tight text-white">Rugged Hardware Architecture</h2>
+                <p class="text-slate-400 text-sm">
+                    Engineered to withstand harsh factory floors. Our decoupled electronics architecture guarantees long-term reliability and noise immunity.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Computing Array -->
+                <div class="glass-card p-6 border border-slate-800 bg-slate-900/10 rounded-2xl space-y-3 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-emerald-500/5 rounded-full blur-xl pointer-events-none"></div>
+                    <div class="w-10 h-10 rounded-lg bg-emerald-950/40 border border-emerald-500/20 text-emerald-400 flex items-center justify-center">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 9.172V5L8 4z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-base font-bold text-slate-200">Industrial Computing Array</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        High-performance processing architecture running localized inference stacks directly on the factory floor, featuring an 8GB RAM host linked with real-time microcontroller coprocessors.
+                    </p>
+                </div>
+
+                <!-- Mechanical Drive -->
+                <div class="glass-card p-6 border border-slate-800 bg-slate-900/10 rounded-2xl space-y-3 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-emerald-500/5 rounded-full blur-xl pointer-events-none"></div>
+                    <div class="w-10 h-10 rounded-lg bg-emerald-950/40 border border-emerald-500/20 text-emerald-400 flex items-center justify-center">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-base font-bold text-slate-200">Precision Mechanical Drive</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        NEMA stepper propulsion and high-torque sorting carousels optimized for constant operational wear. Features active thermal dissipation and dust-protected driver modules.
+                    </p>
+                </div>
+
+                <!-- Power Network -->
+                <div class="glass-card p-6 border border-slate-800 bg-slate-900/10 rounded-2xl space-y-3 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-emerald-500/5 rounded-full blur-xl pointer-events-none"></div>
+                    <div class="w-10 h-10 rounded-lg bg-emerald-950/40 border border-emerald-500/20 text-emerald-400 flex items-center justify-center">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-base font-bold text-slate-200">Isolated Power Network</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        Voltage decoupling protection arrays and dedicated voltage step-down regulators preventing system spikes and protecting delicate logical layers from actuator load sags.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="border-t border-slate-900 bg-slate-950 py-12 text-slate-500 text-xs font-mono mt-auto">
+            <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="space-y-1 text-center md:text-left">
+                    <p>&copy; 2026 Edge-AI quality control. Conveyor Belt Group 6 project.</p>
+                    <p class="text-slate-600 text-[10px]">C++20 standard Core and AVR micro-step motor coordination blueprints.</p>
+                </div>
+                <div class="flex space-x-6 text-slate-400">
+                    <a href="index.html" class="hover:text-emerald-400">Home</a>
+                    <a href="technical.html" class="hover:text-emerald-400">Technical Background</a>
+                    <a href="simulation.html" class="hover:text-emerald-400">Simulation</a>
+                    <a href="team.html" class="hover:text-emerald-400">Our Team</a>
+                    <a href="contact.html" class="hover:text-emerald-400">Contact Us</a>
+                </div>
+            </div>
+        </footer>
+
+    </main>
+</div>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+</body>
+</html>

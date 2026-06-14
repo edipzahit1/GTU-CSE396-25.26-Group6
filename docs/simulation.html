@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Edge AI Automated Quality Control System - Live Industrial Simulator Sandbox.">
+    <title>Live Simulation - Edge AI Quality Control System</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-[#0B0C0E] text-slate-100 font-sans antialiased overflow-x-hidden">
+
+    <!-- Glowing Background Orbs -->
+    <div class="fixed top-0 left-1/4 w-[500px] h-[500px] bg-emerald-500/5 rounded-full blur-[120px] -z-10 pointer-events-none"></div>
+    <div class="fixed bottom-0 right-1/4 w-[600px] h-[600px] bg-cyan-500/5 rounded-full blur-[150px] -z-10 pointer-events-none"></div>
+
+    <!-- Sidebar Layout -->
+    <div class="sidebar-layout">
+        <!-- Left Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-nav-container w-full space-y-8">
+                <div class="sidebar-logo">
+                    <span class="text-emerald-400 font-mono font-bold tracking-wider">Edge-AI</span>
+                    <span class="px-2 py-0.5 rounded text-[9px] font-semibold bg-slate-800 text-slate-400 tracking-wider font-sans">G6</span>
+                </div>
+                
+                <nav class="sidebar-nav">
+                    <a href="index.html" class="sidebar-link" data-nav="home">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                        </svg>
+                        <span>Home</span>
+                    </a>
+                    <a href="technical.html" class="sidebar-link" data-nav="technical">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                        <span>Technical Info</span>
+                    </a>
+                    <a href="simulation.html" class="sidebar-link active-nav" data-nav="simulation">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <span>Simulation</span>
+                    </a>
+                    <a href="team.html" class="sidebar-link" data-nav="team">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                        </svg>
+                        <span>Our Team</span>
+                    </a>
+                    <a href="contact.html" class="sidebar-link" data-nav="contact">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                        </svg>
+                        <span>Contact Us</span>
+                    </a>
+                </nav>
+            </div>
+            
+            <div class="sidebar-footer space-y-3">
+                <div class="flex items-center space-x-2 bg-slate-900/80 border border-slate-800 rounded-full px-3 py-1.5 justify-center">
+                    <span class="relative flex h-1.5 w-1.5">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500"></span>
+                    </span>
+                    <span class="text-[9px] font-semibold text-emerald-400 font-mono tracking-wider">ENTERPRISE ACTIVE</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Viewport -->
+        <main class="main-content">
+
+            <!-- 1. Interactive Demonstration & Developer Sandbox -->
+            <section id="sandbox" class="space-y-8 scroll-mt-24 observer-fade">
+                <div class="text-center max-w-2xl mx-auto space-y-2">
+                    <span class="text-xs font-mono font-bold text-emerald-400 tracking-wider">LIVE INDUSTRIAL SIMULATOR</span>
+                    <h2 class="text-3xl font-extrabold tracking-tight text-white">Interactive Edge-AI Sandbox</h2>
+                    <p class="text-slate-400 text-sm">
+                        Experience the complete quality control pipeline in real time. Launch the simulator to trigger the conveyor belt, localized YOLOv8-OBB model, and active sorting actuators.
+                    </p>
+                </div>
+
+                <!-- Conveyor Belt Panel -->
+                <div class="glass-card p-6 border border-slate-800 bg-slate-950/40 relative overflow-hidden shadow-2xl rounded-2xl">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-emerald-500/5 via-transparent to-transparent pointer-events-none"></div>
+                    <div class="flex flex-col md:flex-row items-start md:items-center justify-between mb-4 border-b border-slate-800 pb-3 gap-4">
+                        <div class="flex items-center space-x-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                            <span class="text-xs font-mono tracking-wider font-semibold text-slate-400">PHYSICAL PIPELINE SIMULATOR</span>
+                        </div>
+                        
+                        <div class="flex items-center space-x-4">
+                            <button id="btn-start-simulation" class="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold transition-all text-xs flex items-center space-x-2 shadow-lg shadow-emerald-500/10 flex-shrink-0 whitespace-nowrap">
+                                <span id="btn-sim-text">Launch Live Simulated Analytics</span>
+                                <svg class="w-4 h-4 text-slate-950" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                                </svg>
+                            </button>
+                            <!-- State readout -->
+                            <span id="sim-state-badge" class="px-2 py-1 rounded bg-slate-900 border border-slate-800 text-[10px] font-mono text-slate-400">SIMULATION IDLE</span>
+                        </div>
+                    </div>
+
+                    <!-- SVG Canvas -->
+                    <div class="relative w-full aspect-[16/7] bg-slate-950 border border-slate-900 rounded-lg overflow-hidden flex items-center justify-center">
+                        <svg id="pipeline-svg" class="w-full h-full" viewBox="0 0 800 350" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Grid Overlay Background -->
+                            <defs>
+                                <pattern id="svg-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                                    <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(255,255,255,0.02)" stroke-width="1"/>
+                                </pattern>
+                                <linearGradient id="gradient-emerald" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#10b981" stop-opacity="0.2"/>
+                                    <stop offset="100%" stop-color="#10b981" stop-opacity="0.8"/>
+                                </linearGradient>
+                                <linearGradient id="gradient-rose" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.2"/>
+                                    <stop offset="100%" stop-color="#f43f5e" stop-opacity="0.8"/>
+                                </linearGradient>
+                            </defs>
+                            <rect width="100%" height="100%" fill="url(#svg-grid)" />
+
+                            <!-- Legend (Top Right) -->
+                            <g transform="translate(620, 25)">
+                                <circle cx="0" cy="0" r="4.5" fill="#10b981" />
+                                <text x="10" y="3" fill="#94a3b8" font-family="monospace" font-size="9" font-weight="bold">ACCEPT</text>
+                                
+                                <circle cx="65" cy="0" r="4.5" fill="#f43f5e" />
+                                <text x="75" y="3" fill="#94a3b8" font-family="monospace" font-size="9" font-weight="bold">REJECT</text>
+                            </g>
+
+                            <!-- Conveyor Belt Paths -->
+                            <!-- Base metal structure -->
+                            <rect x="50" y="160" width="600" height="20" rx="3" fill="#12141c" stroke="#1e293b" stroke-width="2"/>
+                            <!-- Belt overlay -->
+                            <line id="conveyor-belt-line" x1="50" y1="170" x2="650" y2="170" stroke="#050506" stroke-dasharray="10 6" stroke-width="12" stroke-linecap="round"/>
+
+                            <!-- Stepper Motor Left -->
+                            <rect x="35" y="150" width="30" height="40" rx="4" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+                            <circle cx="50" cy="170" r="10" fill="#050506" stroke="#475569" stroke-width="2"/>
+                            <circle cx="50" cy="170" r="4" fill="#475569"/>
+                            <text x="35" y="205" fill="#475569" font-family="monospace" font-size="10">NEMA17</text>
+
+                            <!-- Idler Wheel Right -->
+                            <circle cx="650" cy="170" r="10" fill="#050506" stroke="#475569" stroke-width="2"/>
+                            <circle cx="650" cy="170" r="4" fill="#475569"/>
+
+                            <!-- IR Sensor 1 (Before Camera) -->
+                            <rect x="220" y="100" width="12" height="24" rx="2" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+                            <circle cx="226" cy="120" r="3" fill="#f59e0b"/>
+                            <line id="ir-sensor-beam-1" x1="226" y1="124" x2="226" y2="164" stroke="#f59e0b" stroke-opacity="0.8" stroke-width="1.5" stroke-dasharray="4 2"/>
+                            <text x="190" y="90" fill="#f59e0b" font-family="monospace" font-size="10" font-weight="bold">IR SENSOR 1</text>
+
+                            <!-- IR Sensor 2 (After Camera, Before Servo) -->
+                            <rect x="514" y="100" width="12" height="24" rx="2" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+                            <circle cx="520" cy="120" r="3" fill="#f59e0b"/>
+                            <line id="ir-sensor-beam-2" x1="520" y1="124" x2="520" y2="164" stroke="#f59e0b" stroke-opacity="0.8" stroke-width="1.5" stroke-dasharray="4 2"/>
+                            <text x="485" y="90" fill="#f59e0b" font-family="monospace" font-size="10" font-weight="bold">IR SENSOR 2</text>
+
+                            <!-- Top-Mounted Camera Module -->
+                            <rect x="330" y="40" width="60" height="30" rx="4" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+                            <circle cx="360" cy="70" r="12" fill="#050506" stroke="#10b981" stroke-width="2"/>
+                            <circle cx="360" cy="70" r="5" fill="#10b981"/>
+                            <polygon id="camera-view-cone" points="330,70 390,70 420,164 300,164" fill="rgba(16,185,129,0.06)" stroke="rgba(16,185,129,0.15)" stroke-width="1" style="display: none;"/>
+                            <circle id="camera-flash" cx="360" cy="110" r="50" fill="url(#svg-grid)" style="display:none;"/>
+                            <text x="330" y="30" fill="#10b981" font-family="monospace" font-size="10" font-weight="bold">RPI CAM V3</text>
+
+                            <!-- AI Processing Node Ripple -->
+                            <circle id="ai-ripple-1" cx="360" cy="70" r="16" stroke="#10b981" stroke-width="1.5" stroke-opacity="0" fill="none"/>
+                            <circle id="ai-ripple-2" cx="360" cy="70" r="24" stroke="#10b981" stroke-width="1.5" stroke-opacity="0" fill="none"/>
+
+                            <!-- Rotating Actuator Sorting Servo -->
+                            <g transform="translate(710, 170)">
+                                <rect x="-12" y="22" width="24" height="22" rx="2" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+                                <circle cx="0" cy="32" r="4" fill="#475569"/>
+                                <text x="-40" y="58" fill="#475569" font-family="monospace" font-size="9" font-weight="bold">SORTING SERVO</text>
+
+                                <g id="servo-flipping-box" transform="rotate(0)">
+                                    <rect x="-40" y="-18" width="80" height="36" rx="4" fill="rgba(15,23,42,0.6)" stroke="#334155" stroke-width="2"/>
+                                    <line x1="0" y1="-18" x2="0" y2="18" stroke="#334155" stroke-width="2" stroke-dasharray="2 1"/>
+                                    
+                                    <rect x="-40" y="-18" width="40" height="36" rx="4" fill="rgba(16,185,129,0.12)" stroke="#10b981" stroke-width="1" style="pointer-events: none;"/>
+                                    <rect x="0" y="-18" width="40" height="36" rx="4" fill="rgba(244,63,94,0.12)" stroke="#f43f5e" stroke-width="1" style="pointer-events: none;"/>
+                                    <circle cx="0" cy="0" r="3.5" fill="#475569"/>
+                                </g>
+                            </g>
+
+                            <!-- Simulated 3D Cube -->
+                            <g id="conveyor-cube" transform="translate(60, 154)" style="opacity: 0;">
+                                <polygon points="0,0 -12,-6 -12,-20 0,-14" fill="#475569" stroke="#334155" stroke-width="1"/>
+                                <polygon points="0,0 12,-6 12,-20 0,-14" fill="#334155" stroke="#1e293b" stroke-width="1"/>
+                                <polygon points="0,-14 -12,-20 0,-26 12,-20" fill="#64748b" stroke="#475569" stroke-width="1"/>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Dashboard Stats Grid -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="glass-card p-5 border border-slate-800 bg-slate-900/20 rounded-xl space-y-2 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-24 h-24 bg-cyan-500/5 rounded-full blur-xl pointer-events-none"></div>
+                        <span class="text-[10px] font-mono font-semibold text-slate-500 tracking-wider">TOTAL INSPECTED</span>
+                        <div id="stat-inspected" class="text-3xl font-bold font-mono text-slate-100">0</div>
+                        <span class="text-[10px] font-mono text-emerald-400">STATE: POLLING</span>
+                    </div>
+
+                    <div class="glass-card p-5 border border-slate-800 bg-slate-900/20 rounded-xl space-y-2 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-24 h-24 bg-rose-500/5 rounded-full blur-xl pointer-events-none"></div>
+                        <span class="text-[10px] font-mono font-semibold text-slate-500 tracking-wider">DEFECTS DETECTED</span>
+                        <div id="stat-defects" class="text-3xl font-bold font-mono text-rose-500">0</div>
+                        <span class="text-[10px] font-mono text-rose-400/80">REJECTED BY ACTUATOR</span>
+                    </div>
+
+                    <div class="glass-card p-5 border border-slate-800 bg-slate-900/20 rounded-xl space-y-2 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-24 h-24 bg-emerald-500/5 rounded-full blur-xl pointer-events-none"></div>
+                        <span class="text-[10px] font-mono font-semibold text-slate-500 tracking-wider">YIELD SUCCESS RATE</span>
+                        <div id="stat-yield" class="text-3xl font-bold font-mono text-emerald-400">100.0%</div>
+                        <span class="text-[10px] font-mono text-emerald-500/70">TARGET: >92.0%</span>
+                    </div>
+
+                    <div class="glass-card p-5 border border-slate-800 bg-slate-900/20 rounded-xl space-y-2 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-24 h-24 bg-amber-500/5 rounded-full blur-xl pointer-events-none"></div>
+                        <span class="text-[10px] font-mono font-semibold text-slate-500 tracking-wider">AVG INFERENCE TIME</span>
+                        <div id="stat-latency" class="text-3xl font-bold font-mono text-slate-100">--</div>
+                        <span class="text-[10px] font-mono text-slate-500">ONNX GPU EXECUTOR</span>
+                    </div>
+                </div>
+
+                <!-- Diagnostic panels: Live Camera Feed & Logs Console -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <!-- Camera Live Feed Panel -->
+                    <div class="lg:col-span-6 space-y-3">
+                        <div class="flex items-center justify-between px-1">
+                            <span class="text-xs font-mono font-bold tracking-wider text-slate-400 uppercase">CSI Camera Module Viewport</span>
+                            <div class="flex items-center space-x-1.5">
+                                <span class="relative flex h-1.5 w-1.5">
+                                    <span id="camera-pulse" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                                    <span id="camera-dot" class="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500"></span>
+                                </span>
+                                <span id="camera-state-text" class="text-[10px] font-mono text-emerald-400 font-semibold tracking-widest uppercase">LIVE STREAM</span>
+                            </div>
+                        </div>
+
+                        <div class="glass-card border border-slate-800 bg-slate-950/80 rounded-xl overflow-hidden aspect-[4/3] relative flex items-center justify-center shadow-inner">
+                            <!-- Camera static noise overlay -->
+                            <div class="static-overlay absolute inset-0 pointer-events-none"></div>
+                            
+                            <!-- Shutter flash visual overlay element -->
+                            <div id="svg-shutter-flash" class="absolute inset-0 bg-white opacity-0 pointer-events-none z-30"></div>
+
+                            <!-- Camera grid lines -->
+                            <div class="absolute inset-4 border border-slate-900/50 pointer-events-none flex items-center justify-center">
+                                <!-- Reticle -->
+                                <div class="w-12 h-12 border border-slate-800/80 rounded-full flex items-center justify-center">
+                                    <div class="w-2 h-2 bg-slate-800/50 rounded-full"></div>
+                                </div>
+                            </div>
+
+                            <!-- Vector 3D Cube Camera Rendering -->
+                            <svg id="live-feed-svg" class="w-2/3 h-2/3 transition-all duration-300" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Ambient Glow behind the cube -->
+                                <circle cx="100" cy="100" r="60" fill="rgba(16,185,129,0.02)"/>
+                                <!-- Isometric wireframe workspace -->
+                                <polygon points="100,50 160,80 100,110 40,80" fill="none" stroke="#1e293b" stroke-width="1" stroke-dasharray="3 3"/>
+                                
+                                <!-- Static Cube (idle state) -->
+                                <g id="live-cube-group" transform="translate(100, 95)">
+                                    <!-- Left side -->
+                                    <polygon points="0,0 -40,-20 -40,-70 0,-50" fill="#334155" stroke="#1e293b" stroke-width="1.5"/>
+                                    <!-- Right side -->
+                                    <polygon points="0,0 40,-20 40,-70 0,-50" fill="#1e293b" stroke="#0f172a" stroke-width="1.5"/>
+                                    <!-- Top side -->
+                                    <polygon points="0,-50 -40,-70 0,-90 40,-70" fill="#475569" stroke="#334155" stroke-width="1.5"/>
+                                </g>
+
+                                <!-- Bounding Box Overlay -->
+                                <g id="live-bounding-box" style="display: none;">
+                                    <!-- Rectangle box outline -->
+                                    <polygon id="bbox-polygon" points="55,10 145,10 145,155 55,155" fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="4 2"/>
+                                    <!-- Label pill tag -->
+                                    <g transform="translate(55, 10)">
+                                        <rect x="0" y="-18" width="85" height="18" fill="#10b981" rx="2"/>
+                                        <text id="bbox-label" x="4" y="-5" fill="#0f172a" font-family="monospace" font-size="9" font-weight="bold">good_cube 99.4%</text>
+                                    </g>
+                                </g>
+                            </svg>
+
+                            <!-- Camera Analysis Scanline overlay -->
+                            <div id="camera-scanline" class="absolute left-0 w-full h-[2px] bg-emerald-500/25 blur-[1px] pointer-events-none" style="top: 0; display: none;"></div>
+
+                            <!-- Standby Overlay -->
+                            <div id="camera-standby-screen" class="absolute inset-0 bg-slate-950 flex flex-col items-center justify-center space-y-3 transition-opacity duration-300">
+                                <svg class="w-12 h-12 text-slate-700 animate-pulse" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                                </svg>
+                                <span class="text-xs font-mono text-slate-500 tracking-wider">CSI STREAM PAUSED - STANDBY</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Rolling Terminal Logs -->
+                    <div class="lg:col-span-6 space-y-3">
+                        <div class="flex items-center justify-between px-1">
+                            <span class="text-xs font-mono font-bold tracking-wider text-slate-400 uppercase">Device Terminal Stream</span>
+                            <div class="flex items-center space-x-2">
+                                <button id="btn-clear-logs" class="text-[10px] font-mono text-slate-500 hover:text-slate-300 transition-colors uppercase">Clear Buffer</button>
+                            </div>
+                        </div>
+
+                        <div class="glass-card border border-slate-800 bg-slate-950/90 rounded-xl p-4 font-mono text-xs flex flex-col justify-between aspect-[4/3] shadow-2xl relative overflow-hidden">
+                            <div class="absolute inset-0 bg-gradient-to-b from-slate-950/20 via-transparent to-slate-950 pointer-events-none"></div>
+                            <!-- Scrolling lines container -->
+                            <div id="terminal-log-container" class="flex-grow overflow-y-auto space-y-1.5 scrollbar-thin text-slate-400 select-none pb-4">
+                                <div class="text-slate-500">[SYSTEM] Initialization sequences complete.</div>
+                                <div class="text-slate-500">[SERIAL LINK] Serial connection established over /dev/ttyACM0 (115200 baud).</div>
+                                <div class="text-slate-500">[VISION LOGIC] State: IDLE. Ready for sensor events.</div>
+                                <div class="text-slate-500">[MQTT BRIDGE] Upstream server connection online.</div>
+                            </div>
+
+                            <!-- Input mimic line -->
+                            <div class="border-t border-slate-900 pt-3 flex items-center space-x-2 text-slate-500">
+                                <span class="text-emerald-500 font-bold select-none">&gt;_</span>
+                                <span id="terminal-input-mimic" class="text-slate-400 animate-pulse">awaiting telemetry sequence...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. Hardware-Software Pipeline Steps -->
+            <section id="pipeline" class="space-y-8 scroll-mt-24 observer-fade">
+                <div class="text-center max-w-2xl mx-auto space-y-2">
+                    <h2 class="text-3xl font-extrabold tracking-tight">The Hardware-Software Pipeline</h2>
+                    <p class="text-slate-400 text-sm">
+                        Track the step-by-step physical and digital journey of a single manufacturing cube through the edge system. Click any step to inspect technical details.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <!-- Vertical Timeline Navigation -->
+                    <div class="lg:col-span-5 space-y-3">
+                        <button class="pipeline-step-btn active w-full text-left glass-card p-4 border border-slate-800 bg-slate-900/40 hover:bg-slate-800/30 transition-all rounded-xl flex items-center space-x-4 group" data-step="1">
+                            <div class="step-num w-8 h-8 rounded-lg bg-cyan-950 text-cyan-400 border border-cyan-500/30 flex items-center justify-center font-mono font-bold text-sm group-hover:border-cyan-500 transition-colors">1</div>
+                            <div>
+                                <h3 class="text-sm font-bold text-slate-200 group-hover:text-white transition-colors">Conveyor Motion Control</h3>
+                                <p class="text-xs text-slate-500 line-clamp-1">NEMA 17 Stepper + DRV8825 stepper pulse coordination.</p>
+                            </div>
+                        </button>
+
+                        <button class="pipeline-step-btn w-full text-left glass-card p-4 border border-slate-800 bg-slate-900/40 hover:bg-slate-800/30 transition-all rounded-xl flex items-center space-x-4 group" data-step="2">
+                            <div class="step-num w-8 h-8 rounded-lg bg-slate-950 text-slate-500 border border-slate-800 flex items-center justify-center font-mono font-bold text-sm group-hover:border-cyan-500 transition-colors">2</div>
+                            <div>
+                                <h3 class="text-sm font-bold text-slate-400 group-hover:text-white transition-colors">IR Product Detection</h3>
+                                <p class="text-xs text-slate-500 line-clamp-1">Debounced obstacle sensing pin at microsecond latency.</p>
+                            </div>
+                        </button>
+
+                        <button class="pipeline-step-btn w-full text-left glass-card p-4 border border-slate-800 bg-slate-900/40 hover:bg-slate-800/30 transition-all rounded-xl flex items-center space-x-4 group" data-step="3">
+                            <div class="step-num w-8 h-8 rounded-lg bg-slate-950 text-slate-500 border border-slate-800 flex items-center justify-center font-mono font-bold text-sm group-hover:border-cyan-500 transition-colors">3</div>
+                            <div>
+                                <h3 class="text-sm font-bold text-slate-400 group-hover:text-white transition-colors">High-Speed Image Acquisition</h3>
+                                <p class="text-xs text-slate-500 line-clamp-1">Raspberry Pi Camera Module v3 auto-exposure BGR capture.</p>
+                            </div>
+                        </button>
+
+                        <button class="pipeline-step-btn w-full text-left glass-card p-4 border border-slate-800 bg-slate-900/40 hover:bg-slate-800/30 transition-all rounded-xl flex items-center space-x-4 group" data-step="4">
+                            <div class="step-num w-8 h-8 rounded-lg bg-slate-950 text-slate-500 border border-slate-800 flex items-center justify-center font-mono font-bold text-sm group-hover:border-cyan-500 transition-colors">4</div>
+                            <div>
+                                <h3 class="text-sm font-bold text-slate-400 group-hover:text-white transition-colors">Preprocessing & Color Checking</h3>
+                                <p class="text-xs text-slate-500 line-clamp-1">OpenCV ROI crop, brightness isolation, HSV metrics calculation.</p>
+                            </div>
+                        </button>
+
+                    <button class="pipeline-step-btn w-full text-left glass-card p-4 border border-slate-800 bg-slate-900/40 hover:bg-slate-800/30 transition-all rounded-xl flex items-center space-x-4 group" data-step="5">
+                        <div class="step-num w-8 h-8 rounded-lg bg-slate-950 text-slate-500 border border-slate-800 flex items-center justify-center font-mono font-bold text-sm group-hover:border-cyan-500 transition-colors">5</div>
+                        <div>
+                            <h3 class="text-sm font-bold text-slate-400 group-hover:text-white transition-colors">Edge YOLO Inference</h3>
+                            <p class="text-xs text-slate-500 line-clamp-1">ONNX Runtime neural check for deformation & material flaws.</p>
+                        </div>
+                    </button>
+
+                    <button class="pipeline-step-btn w-full text-left glass-card p-4 border border-slate-800 bg-slate-900/40 hover:bg-slate-800/30 transition-all rounded-xl flex items-center space-x-4 group" data-step="6">
+                        <div class="step-num w-8 h-8 rounded-lg bg-slate-950 text-slate-500 border border-slate-800 flex items-center justify-center font-mono font-bold text-sm group-hover:border-cyan-500 transition-colors">6</div>
+                        <div>
+                            <h3 class="text-sm font-bold text-slate-400 group-hover:text-white transition-colors">Servo-Actuated Sorting Logic</h3>
+                            <p class="text-xs text-slate-500 line-clamp-1">MG995 PWM driver carousel physical gate redirection.</p>
+                        </div>
+                    </button>
+
+                    <button class="pipeline-step-btn w-full text-left glass-card p-4 border border-slate-800 bg-slate-900/40 hover:bg-slate-800/30 transition-all rounded-xl flex items-center space-x-4 group" data-step="7">
+                        <div class="step-num w-8 h-8 rounded-lg bg-slate-950 text-slate-500 border border-slate-800 flex items-center justify-center font-mono font-bold text-sm group-hover:border-cyan-500 transition-colors">7</div>
+                        <div>
+                            <h3 class="text-sm font-bold text-slate-400 group-hover:text-white transition-colors">Telemetry Upstreaming</h3>
+                            <p class="text-xs text-slate-500 line-clamp-1">Express API payload synchronization and state storage.</p>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- Timeline Step Details Board -->
+                <div class="lg:col-span-7">
+                    <div class="glass-card p-6 border border-slate-800 bg-slate-950/40 rounded-2xl min-h-[440px] relative flex flex-col justify-between overflow-hidden shadow-xl">
+                        <div class="absolute top-0 right-0 w-64 h-64 bg-cyan-500/5 rounded-full blur-3xl pointer-events-none"></div>
+                        
+                        <div id="step-details-content" class="space-y-6">
+                            <!-- Injected by JavaScript based on active step -->
+                            <div>
+                                <span class="text-xs font-mono font-bold text-cyan-400 tracking-wider">STEP 01 // CONVEYOR ACTUATION</span>
+                                <h3 class="text-2xl font-extrabold text-white mt-1">Conveyor Motion Control</h3>
+                            </div>
+                            
+                            <p class="text-slate-300 leading-relaxed text-sm">
+                                The NEMA 17 stepper motor (17HS4401) forms the mechanical propulsion backbone, coordinated by a dedicated DRV8825 carrier board on an Arduino Uno. The stepper is driven via micro-timed pulses output from digital GPIO pins, operating at a microstep resolution configured via hardware jumper straps.
+                            </p>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="bg-slate-950/60 border border-slate-900 rounded-lg p-3.5 space-y-1">
+                                    <span class="text-[10px] font-mono text-cyan-400 font-semibold uppercase">Hardware Interface</span>
+                                    <p class="text-xs text-slate-300 font-mono">DRV8825 STEP Pin -> Arduino D3</p>
+                                    <p class="text-xs text-slate-300 font-mono">DRV8825 DIR Pin -> Arduino D2</p>
+                                </div>
+                                <div class="bg-slate-950/60 border border-slate-900 rounded-lg p-3.5 space-y-1">
+                                    <span class="text-[10px] font-mono text-cyan-400 font-semibold uppercase">Interface Contract</span>
+                                    <p class="text-xs text-slate-300 font-mono">Command: <code>BELT_START\n</code></p>
+                                    <p class="text-xs text-slate-300 font-mono">Response: <code>BELT_OK\n</code></p>
+                                </div>
+                            </div>
+
+                            <div class="space-y-2">
+                                <h4 class="text-xs font-semibold text-slate-400 font-mono">Embedded Controller Firmware Snippet</h4>
+                                <pre class="bg-slate-950 p-4 rounded-lg border border-slate-900 overflow-x-auto text-[11px] font-mono text-slate-300"><code>void conveyor_ard_step() {
+  digitalWrite(CONVEYOR_STEP_PIN, HIGH);
+  delayMicroseconds(2);
+  digitalWrite(CONVEYOR_STEP_PIN, LOW);
+}</code></pre>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-500 font-mono">
+                            <span>OWNERSHIP: MOD-06 (Conveyor Control)</span>
+                            <span id="step-telemetry-status" class="text-emerald-400 font-semibold flex items-center"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mr-1.5 animate-pulse"></span>ACTIVE</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Physical Prototype Gallery & Video Section -->
+        <section id="gallery" class="space-y-8 scroll-mt-24 observer-fade">
+            <div class="text-center max-w-2xl mx-auto space-y-2">
+                <span class="text-xs font-mono font-bold text-amber-500 tracking-wider">HARDWARE PROTOTYPE</span>
+                <h2 class="text-3xl font-extrabold tracking-tight text-white">Physical Prototype & Live Action</h2>
+                <p class="text-slate-400 text-sm">
+                    Examine the constructed hardware platform, camera vision rig, and watch the system sorting cubes in real-time.
+                </p>
+            </div>
+
+            <div class="space-y-8">
+                <!-- YouTube Video Embed Card -->
+                <div class="max-w-4xl mx-auto w-full">
+                    <div class="glass-card p-6 border border-slate-800 bg-slate-950/40 rounded-2xl flex flex-col justify-between space-y-4">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                            <span class="text-xs font-mono font-bold text-cyan-400 tracking-wider">LIVE ACTION DEMONSTRATION</span>
+                            <span class="text-[10px] font-mono text-emerald-400 font-semibold flex items-center">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mr-1.5 animate-pulse"></span>1080P HD
+                            </span>
+                        </div>
+                        
+                        <!-- Responsive Video Player -->
+                        <div class="relative w-full bg-slate-950 border border-slate-900 rounded-lg overflow-hidden" style="padding-top: 56.25%;">
+                            <iframe class="absolute top-0 left-0 w-full h-full" src="https://www.youtube.com/embed/jiiQA9Akq_w" title="YouTube Video Live Action" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                        </div>
+                        
+                        <div class="text-[10px] text-slate-500 font-mono">
+                            Live video link of NEMA 17 stepper belt motion, 2-sensor detection debouncing, and servo dump mechanism.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hardware Prototype Gallery Card -->
+                <div class="w-full">
+                    <div class="glass-card p-6 border border-slate-800 bg-slate-950/40 rounded-2xl flex flex-col justify-between space-y-4">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                            <span class="text-xs font-mono font-bold text-amber-500 tracking-wider">HARDWARE PROTOTYPE IMAGES</span>
+                            <span id="carousel-counter" class="text-[10px] font-mono text-slate-500">1 / 9</span>
+                        </div>
+
+                        <!-- Image Carousel with Outside Navigation -->
+                        <div class="carousel-container">
+                            <button id="carousel-prev-btn" class="carousel-btn" aria-label="Previous slide">
+                                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                                </svg>
+                            </button>
+
+                            <div class="carousel-viewport-outer">
+                                <div id="carousel-track" class="flex h-full w-full transition-transform duration-500 ease-in-out cursor-grab active:cursor-grabbing" style="transform: translateX(0%);">
+                                    <div class="carousel-slide"><img src="img1.jpeg" alt="Overall System Assembly"></div>
+                                    <div class="carousel-slide"><img src="img2.jpeg" alt="Conveyor Belt Platform"></div>
+                                    <div class="carousel-slide"><img src="img3.jpeg" alt="Edge AI Vision Rig"></div>
+                                    <div class="carousel-slide"><img src="img4.jpeg" alt="Sorting Servo mechanism"></div>
+                                    <div class="carousel-slide"><img src="img5.jpeg" alt="Dual IR Sensor Array"></div>
+                                    <div class="carousel-slide"><img src="img6.jpeg" alt="Microcontroller Wiring Interface"></div>
+                                    <div class="carousel-slide"><img src="img7.jpeg" alt="3D-Printed Inspection Cube"></div>
+                                    <div class="carousel-slide"><img src="img8.jpeg" alt="Edge AI Model Inference Frame"></div>
+                                    <div class="carousel-slide"><img src="img9.jpeg" alt="Final Prototype Showcase"></div>
+                                </div>
+                                <div id="carousel-dots" class="absolute bottom-4 left-1/2 -translate-x-1/2 flex space-x-1.5 z-20"></div>
+                            </div>
+
+                            <button id="carousel-next-btn" class="carousel-btn" aria-label="Next slide">
+                                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="border-t border-slate-900 bg-slate-950 py-12 text-slate-500 text-xs font-mono mt-auto">
+            <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="space-y-1 text-center md:text-left">
+                    <p>&copy; 2026 Edge-AI quality control. Conveyor Belt Group 6 project.</p>
+                    <p class="text-slate-600 text-[10px]">C++20 standard Core and AVR micro-step motor coordination blueprints.</p>
+                </div>
+                <div class="flex space-x-6 text-slate-400">
+                    <a href="index.html" class="hover:text-emerald-400">Home</a>
+                    <a href="technical.html" class="hover:text-emerald-400">Technical Background</a>
+                    <a href="simulation.html" class="hover:text-emerald-400">Simulation</a>
+                    <a href="team.html" class="hover:text-emerald-400">Our Team</a>
+                    <a href="contact.html" class="hover:text-emerald-400">Contact Us</a>
+                </div>
+            </div>
+        </footer>
+
+    </main>
+</div>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+</body>
+</html>

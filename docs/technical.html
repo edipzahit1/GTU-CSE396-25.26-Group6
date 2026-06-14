@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Edge AI Automated Quality Control System - Technical Documentation & Simulation Dashboard.">
+    <title>Technical Dashboard - Edge AI Quality Control System</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-[#0B0C0E] text-slate-100 font-sans antialiased overflow-x-hidden">
+
+    <!-- Glowing Background Orbs -->
+    <div class="fixed top-0 left-1/4 w-[500px] h-[500px] bg-emerald-500/5 rounded-full blur-[120px] -z-10 pointer-events-none"></div>
+    <div class="fixed bottom-0 right-1/4 w-[600px] h-[600px] bg-cyan-500/5 rounded-full blur-[150px] -z-10 pointer-events-none"></div>
+
+    <!-- Sidebar Layout -->
+    <div class="sidebar-layout">
+        <!-- Left Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-nav-container w-full space-y-8">
+                <div class="sidebar-logo">
+                    <span class="text-emerald-400 font-mono font-bold tracking-wider">Edge-AI</span>
+                    <span class="px-2 py-0.5 rounded text-[9px] font-semibold bg-slate-800 text-slate-400 tracking-wider font-sans">G6</span>
+                </div>
+                
+                <nav class="sidebar-nav">
+                    <a href="index.html" class="sidebar-link" data-nav="home">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                        </svg>
+                        <span>Home</span>
+                    </a>
+                    <a href="technical.html" class="sidebar-link active-nav" data-nav="technical">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                        <span>Technical Info</span>
+                    </a>
+                    <a href="simulation.html" class="sidebar-link" data-nav="simulation">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <span>Simulation</span>
+                    </a>
+                    <a href="team.html" class="sidebar-link" data-nav="team">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                        </svg>
+                        <span>Our Team</span>
+                    </a>
+                    <a href="contact.html" class="sidebar-link" data-nav="contact">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                        </svg>
+                        <span>Contact Us</span>
+                    </a>
+                </nav>
+            </div>
+            
+            <div class="sidebar-footer space-y-3">
+                <div class="flex items-center space-x-2 bg-slate-900/80 border border-slate-800 rounded-full px-3 py-1.5 justify-center">
+                    <span class="relative flex h-1.5 w-1.5">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500"></span>
+                    </span>
+                    <span class="text-[9px] font-semibold text-emerald-400 font-mono tracking-wider">ENTERPRISE ACTIVE</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Viewport -->
+        <main class="main-content">
+
+        <!-- 1. Project Overview Section -->
+        <section id="overview" class="space-y-8 scroll-mt-24 observer-fade">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-6 space-y-4">
+                    <span class="text-xs font-mono font-bold text-emerald-400 tracking-wider">PROJECT INTRO</span>
+                    <h2 class="text-3xl font-extrabold tracking-tight text-white">Edge AI Quality Control System</h2>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        This conveyor belt automation project is a synchronized hardware-software edge computing platform designed to perform real-time visual inspection on 3D-printed manufacturing cubes. Developed by <strong>Group 6</strong>, the system coordinates stepper motors, dual debounced infrared sensors, high-speed camera modules, and local YOLO neural networks to classify defects and route products at physical conveyor speeds.
+                    </p>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        By deploying our Oriented Bounding Box (YOLOv8-OBB) model locally on a Raspberry Pi 5 node and scheduling motor pulses on an Arduino Uno co-processor, the platform processes frame acquisition, brightness checks, neural inference, and servo carousel redirection locally at low latency without requiring cloud dependency.
+                    </p>
+                </div>
+                
+                <div class="lg:col-span-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Card 1 -->
+                    <div class="glass-card p-5 border border-slate-800 bg-slate-900/10 rounded-xl space-y-2">
+                        <div class="text-cyan-400 font-bold font-mono text-[10px]">01 / REAL-TIME EDGE AI</div>
+                        <h3 class="text-sm font-bold text-slate-200">ONNX YOLOv8 Inference</h3>
+                        <p class="text-xs text-slate-500 leading-relaxed">
+                            A quantized neural model runs locally via ONNX Runtime to identify top-edge deformation, finish blemishes, and material gaps in milliseconds.
+                        </p>
+                    </div>
+                    
+                    <!-- Card 2 -->
+                    <div class="glass-card p-5 border border-slate-800 bg-slate-900/10 rounded-xl space-y-2">
+                        <div class="text-amber-500 font-bold font-mono text-[10px]">02 / HARDWARE CO-PROCESSING</div>
+                        <h3 class="text-sm font-bold text-slate-200">Arduino Uno Scheduler</h3>
+                        <p class="text-xs text-slate-500 leading-relaxed">
+                            Uno drives the stepper motor and schedules the sorting actuator arm instantly upon receiving triggers from debounced IR obstacle sensors.
+                        </p>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="glass-card p-5 border border-slate-800 bg-slate-900/10 rounded-xl space-y-2">
+                        <div class="text-emerald-400 font-bold font-mono text-[10px]">03 / HIGH-TORQUE SORTING</div>
+                        <h3 class="text-sm font-bold text-slate-200">Servo Redirection</h3>
+                        <p class="text-xs text-slate-500 leading-relaxed">
+                            An MG995 high-torque metal gear servo rotates the conveyor carousel gate, mechanical routing passed or defective cubes into different bins.
+                        </p>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="glass-card p-5 border border-slate-800 bg-slate-900/10 rounded-xl space-y-2">
+                        <div class="text-cyan-400 font-bold font-mono text-[10px]">04 / CLOUD LINK</div>
+                        <h3 class="text-sm font-bold text-slate-200">REST API Telemetry</h3>
+                        <p class="text-xs text-slate-500 leading-relaxed">
+                            A libcurl-backed web pipeline synchronizes local inspection statistics with cloud dashboards for remote reviewer audits.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Technical Specs Cross-Section -->
+        <section id="specs" class="space-y-8 scroll-mt-24 observer-fade">
+            <div class="text-center max-w-2xl mx-auto space-y-2">
+                <h2 class="text-3xl font-extrabold tracking-tight">Technical Specifications Matrix</h2>
+                <p class="text-slate-400 text-sm">
+                    Cross-examine physical hardware parameters and software pipeline technologies powering edge computation.
+                </p>
+            </div>
+
+            <!-- Tab Buttons -->
+            <div class="flex justify-center border-b border-slate-800 max-w-md mx-auto">
+                <button id="tab-hardware" class="flex-1 pb-3 text-sm font-semibold border-b-2 border-cyan-500 text-slate-200 transition-all">
+                    Hardware Manifest
+                </button>
+                <button id="tab-software" class="flex-1 pb-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-300 transition-all">
+                    Software Engine
+                </button>
+            </div>
+
+            <!-- Tab Panels Wrapper -->
+            <div class="glass-card border border-slate-800 bg-slate-900/10 rounded-2xl p-6 shadow-xl relative overflow-hidden min-h-[380px]">
+                <!-- Panel A: Hardware Manifest -->
+                <div id="panel-hardware" class="grid grid-cols-1 md:grid-cols-2 gap-8 transition-opacity duration-200">
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-2">
+                            <span class="p-1.5 rounded-lg bg-cyan-950 text-cyan-400 font-mono text-[10px] font-bold">NODE</span>
+                            <h3 class="text-lg font-bold text-white">Processing Nodes</h3>
+                        </div>
+                        <ul class="space-y-3 text-sm text-slate-400">
+                            <li class="flex justify-between border-b border-slate-800/50 pb-2">
+                                <span class="font-medium text-slate-300">Central Processor Unit</span>
+                                <span class="font-mono text-slate-400 text-xs">Raspberry Pi 5 Stack (8GB RAM, Broadcom BCM2712)</span>
+                            </li>
+                            <li class="flex justify-between border-b border-slate-800/50 pb-2">
+                                <span class="font-medium text-slate-300">Microcontroller Co-Processor</span>
+                                <span class="font-mono text-slate-400 text-xs">Arduino Uno Rev3 (ATmega328P, 16MHz)</span>
+                            </li>
+                            <li class="flex justify-between border-b border-slate-800/50 pb-2">
+                                <span class="font-medium text-slate-300">Inter-Device Channel</span>
+                                <span class="font-mono text-slate-400 text-xs">USB serial over ACM multiplexer (115200 bps)</span>
+                            </li>
+                        </ul>
+
+                        <div class="flex items-center space-x-2 pt-4">
+                            <span class="p-1.5 rounded-lg bg-cyan-950 text-cyan-400 font-mono text-[10px] font-bold">ACT</span>
+                            <h3 class="text-lg font-bold text-white">Propulsion & Actuation</h3>
+                        </div>
+                        <ul class="space-y-3 text-sm text-slate-400">
+                            <li class="flex justify-between border-b border-slate-800/50 pb-2">
+                                <span class="font-medium text-slate-300">Stepper Driver Controller</span>
+                                <span class="font-mono text-slate-400 text-xs">Texas Instruments DRV8825 Carrier Module</span>
+                            </li>
+                            <li class="flex justify-between border-b border-slate-800/50 pb-2">
+                                <span class="font-medium text-slate-300">Conveyor Stepper Motor</span>
+                                <span class="font-mono text-slate-400 text-xs">NEMA 17 (Model 17HS4401, 1.8°/step)</span>
+                            </li>
+                            <li class="flex justify-between border-b border-slate-800/50 pb-2">
+                                <span class="font-medium text-slate-300">Diverter Sorting Servo</span>
+                                <span class="font-mono text-slate-400 text-xs">TowerPro MG995 High-Torque PWM Servo</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-2">
+                            <span class="p-1.5 rounded-lg bg-cyan-950 text-cyan-400 font-mono text-[10px] font-bold">SEN</span>
+                            <h3 class="text-lg font-bold text-white">Vision & Sensor Hardware</h3>
+                        </div>
+                        <ul class="space-y-3 text-sm text-slate-400">
+                            <li class="flex justify-between border-b border-slate-800/50 pb-2">
+                                <span class="font-medium text-slate-300">Inspection Image Capture</span>
+                                <span class="font-mono text-slate-400 text-xs">Raspberry Pi Camera Module v3 (Sony IMX708, CSI Ribbon)</span>
+                            </li>
+                            <li class="flex justify-between border-b border-slate-800/50 pb-2">
+                                <span class="font-medium text-slate-300">Position Arrival Sensor</span>
+                                <span class="font-mono text-slate-400 text-xs">Debounced active-LOW IR Obstacle Sensor</span>
+                            </li>
+                            <li class="flex justify-between border-b border-slate-800/50 pb-2">
+                                <span class="font-medium text-slate-300">Trigger Hardware Filter</span>
+                                <span class="font-mono text-slate-400 text-xs">10kΩ pull-up with 100nF RC ceramic filter</span>
+                            </li>
+                        </ul>
+
+                        <div class="flex items-center space-x-2 pt-4">
+                            <span class="p-1.5 rounded-lg bg-cyan-950 text-cyan-400 font-mono text-[10px] font-bold">PWR</span>
+                            <h3 class="text-lg font-bold text-white">Power Architecture</h3>
+                        </div>
+                        <ul class="space-y-3 text-sm text-slate-400">
+                            <li class="flex justify-between border-b border-slate-800/50 pb-2">
+                                <span class="font-medium text-slate-300">System Central Power PSU</span>
+                                <span class="font-mono text-slate-400 text-xs">12V/5A Central External SMPS PSU</span>
+                            </li>
+                            <li class="flex justify-between border-b border-slate-800/50 pb-2">
+                                <span class="font-medium text-slate-300">Voltage Step-down Regulators</span>
+                                <span class="font-mono text-slate-400 text-xs">LM2596-ADJ Buck regulator (tuned for 5V @ 3A)</span>
+                            </li>
+                            <li class="flex justify-between border-b border-slate-800/50 pb-2">
+                                <span class="font-medium text-slate-300">Decoupling & Protection</span>
+                                <span class="font-mono text-slate-400 text-xs">100µF capacitors on motor rails, common ground topology</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Panel B: Software Engine -->
+                <div id="panel-software" class="grid grid-cols-1 md:grid-cols-2 gap-8 transition-opacity duration-200" style="display: none; opacity: 0;">
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-2">
+                            <span class="p-1.5 rounded-lg bg-cyan-950 text-cyan-400 font-mono text-[10px] font-bold">VIS</span>
+                            <h3 class="text-lg font-bold text-white">Vision Core</h3>
+                        </div>
+                        <ul class="space-y-3 text-sm text-slate-400">
+                            <li class="flex justify-between border-b border-slate-800/50 pb-2">
+                                <span class="font-medium text-slate-300">Frame Processing Library</span>
+                                <span class="font-mono text-slate-400 text-xs">OpenCV 4.x Image Handling & crop matrices</span>
+                            </li>
+                            <li class="flex justify-between border-b border-slate-800/50 pb-2">
+                                <span class="font-medium text-slate-300">Frame Cropping Margin</span>
+                                <span class="font-mono text-slate-400 text-xs">ROI offset 24px, auto-rescale to 640x640</span>
+                            </li>
+                            <li class="flex justify-between border-b border-slate-800/50 pb-2">
+                                <span class="font-medium text-slate-300">Normalization Checks</span>
+                                <span class="font-mono text-slate-400 text-xs">Min-max histogram stretch, mean brightness validation</span>
+                            </li>
+                        </ul>
+
+                        <div class="flex items-center space-x-2 pt-4">
+                            <span class="p-1.5 rounded-lg bg-cyan-950 text-cyan-400 font-mono text-[10px] font-bold">AI</span>
+                            <h3 class="text-lg font-bold text-white">Inspection AI Model</h3>
+                        </div>
+                        <ul class="space-y-3 text-sm text-slate-400">
+                            <li class="flex justify-between border-b border-slate-800/50 pb-2">
+                                <span class="font-medium text-slate-300">Neural Network Model</span>
+                                <span class="font-mono text-slate-400 text-xs">Ultralytics YOLOv8n-OBB Optimized Model</span>
+                            </li>
+                            <li class="flex justify-between border-b border-slate-800/50 pb-2">
+                                <span class="font-medium text-slate-300">Model Runtime Engine</span>
+                                <span class="font-mono text-slate-400 text-xs">ONNX Runtime C++ API (CPU / GPU-direct delegates)</span>
+                            </li>
+                            <li class="flex justify-between border-b border-slate-800/50 pb-2">
+                                <span class="font-medium text-slate-300">Classification Targets</span>
+                                <span class="font-mono text-slate-400 text-xs">Surface scratches, top-edge gaps, structural deformations</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-2">
+                            <span class="p-1.5 rounded-lg bg-cyan-950 text-cyan-400 font-mono text-[10px] font-bold">NET</span>
+                            <h3 class="text-lg font-bold text-white">Backend & Telemetry Layer</h3>
+                        </div>
+                        <ul class="space-y-3 text-sm text-slate-400">
+                            <li class="flex justify-between border-b border-slate-800/50 pb-2">
+                                <span class="font-medium text-slate-300">Local Telemetry Endpoint</span>
+                                <span class="font-mono text-slate-400 text-xs">Node.js Express Server, RESTful design</span>
+                            </li>
+                            <li class="flex justify-between border-b border-slate-800/50 pb-2">
+                                <span class="font-medium text-slate-300">Network Interface Client</span>
+                                <span class="font-mono text-slate-400 text-xs">C++ libcurl wrapper, JSON object payloads</span>
+                            </li>
+                            <li class="flex justify-between border-b border-slate-800/50 pb-2">
+                                <span class="font-medium text-slate-300">Web UI Framework</span>
+                                <span class="font-mono text-slate-400 text-xs">React + Tailwind CSS compilation package</span>
+                            </li>
+                        </ul>
+
+                        <div class="flex items-center space-x-2 pt-4">
+                            <span class="p-1.5 rounded-lg bg-cyan-950 text-cyan-400 font-mono text-[10px] font-bold">LANG</span>
+                            <h3 class="text-lg font-bold text-white">Language Stack</h3>
+                        </div>
+                        <ul class="space-y-3 text-sm text-slate-400">
+                            <li class="flex justify-between border-b border-slate-800/50 pb-2">
+                                <span class="font-medium text-slate-300">Main State Controller</span>
+                                <span class="font-mono text-slate-400 text-xs">C++20 Standard Core (Raspberry Pi main stack)</span>
+                            </li>
+                            <li class="flex justify-between border-b border-slate-800/50 pb-2">
+                                <span class="font-medium text-slate-300">Embedded Firmware</span>
+                                <span class="font-mono text-slate-400 text-xs">Embedded C (Arduino Uno event loop)</span>
+                            </li>
+                            <li class="flex justify-between border-b border-slate-800/50 pb-2">
+                                <span class="font-medium text-slate-300">System Toolchain</span>
+                                <span class="font-mono text-slate-400 text-xs">GCC 12.2 / CMake 3.25 configuration</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Architectural Blueprint Explorer -->
+        <section id="blueprint" class="space-y-8 scroll-mt-24 observer-fade">
+            <div class="text-center max-w-2xl mx-auto space-y-2">
+                <h2 class="text-3xl font-extrabold tracking-tight">Architectural Blueprint Explorer</h2>
+                <p class="text-slate-400 text-sm">
+                    Examine structural C-language interfaces and state-machine loop structures compiled for edge controllers.
+                </p>
+            </div>
+
+            <!-- IDE Container -->
+            <div class="glass-card border border-slate-800 bg-slate-950/80 rounded-2xl overflow-hidden shadow-2xl ide-container relative">
+                
+                <!-- IDE Sidebar (File Tree) -->
+                <div class="ide-sidebar">
+                    <div class="space-y-4">
+                        <div class="text-[10px] font-bold text-slate-500 uppercase tracking-widest border-b border-slate-900 pb-2">Workspace Explorer</div>
+                        
+                        <div class="space-y-2.5">
+                            <div class="flex items-center text-slate-400 space-x-2">
+                                <svg class="w-4 h-4 text-cyan-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M2 6a2 2 0 012-2h4l2 2h4a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V6z" clip-rule="evenodd"></path></svg>
+                                <span class="font-bold">edge-qqc-core</span>
+                            </div>
+                            
+                            <div class="pl-4 space-y-2">
+                                <button class="ide-file-btn active flex items-center space-x-2 w-full text-left text-slate-300 hover:text-white transition-colors" data-file="system_logic">
+                                    <span class="text-cyan-500 text-[10px] font-bold bg-cyan-950/40 border border-cyan-500/20 px-1 rounded">H</span>
+                                    <span class="truncate">system_logic.h</span>
+                                </button>
+                                
+                                <button class="ide-file-btn flex items-center space-x-2 w-full text-left text-slate-500 hover:text-slate-300 transition-colors" data-file="color_processing">
+                                    <span class="text-cyan-500 text-[10px] font-bold bg-cyan-950/40 border border-cyan-500/20 px-1 rounded">H</span>
+                                    <span class="truncate">color_processing.h</span>
+                                </button>
+                                
+                                <button class="ide-file-btn flex items-center space-x-2 w-full text-left text-slate-500 hover:text-slate-300 transition-colors" data-file="conveyor_control">
+                                    <span class="text-cyan-500 text-[10px] font-bold bg-cyan-950/40 border border-cyan-500/20 px-1 rounded">H</span>
+                                    <span class="truncate">conveyor_control.h</span>
+                                </button>
+
+                                <button class="ide-file-btn flex items-center space-x-2 w-full text-left text-slate-500 hover:text-slate-300 transition-colors" data-file="defect_detection">
+                                    <span class="text-cyan-500 text-[10px] font-bold bg-cyan-950/40 border border-cyan-500/20 px-1 rounded">H</span>
+                                    <span class="truncate">defect_detection.h</span>
+                                </button>
+
+                                <button class="ide-file-btn flex items-center space-x-2 w-full text-left text-slate-500 hover:text-slate-300 transition-colors" data-file="image_acquisition">
+                                    <span class="text-cyan-500 text-[10px] font-bold bg-cyan-950/40 border border-cyan-500/20 px-1 rounded">H</span>
+                                    <span class="truncate">Image_acquisition.h</span>
+                                </button>
+
+                                <button class="ide-file-btn flex items-center space-x-2 w-full text-left text-slate-500 hover:text-slate-300 transition-colors" data-file="sensor_interface">
+                                    <span class="text-cyan-500 text-[10px] font-bold bg-cyan-950/40 border border-cyan-500/20 px-1 rounded">H</span>
+                                    <span class="truncate">Sensor_Interface_Header.h</span>
+                                </button>
+
+                                <button class="ide-file-btn flex items-center space-x-2 w-full text-left text-slate-500 hover:text-slate-300 transition-colors" data-file="sorting_actuator">
+                                    <span class="text-cyan-500 text-[10px] font-bold bg-cyan-950/40 border border-cyan-500/20 px-1 rounded">H</span>
+                                    <span class="truncate">sorting_actuator.h</span>
+                                </button>
+
+                                <button class="ide-file-btn flex items-center space-x-2 w-full text-left text-slate-500 hover:text-slate-300 transition-colors" data-file="web_backend">
+                                    <span class="text-cyan-500 text-[10px] font-bold bg-cyan-950/40 border border-cyan-500/20 px-1 rounded">H</span>
+                                    <span class="truncate">web_backend.h</span>
+                                </button>
+
+                                <button class="ide-file-btn flex items-center space-x-2 w-full text-left text-slate-500 hover:text-slate-300 transition-colors" data-file="web_frontend">
+                                    <span class="text-cyan-500 text-[10px] font-bold bg-cyan-950/40 border border-cyan-500/20 px-1 rounded">H</span>
+                                    <span class="truncate">web_frontend.h</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-900 text-[10px] text-slate-600">
+                        Target architecture: ARM64 / AVR
+                    </div>
+                </div>
+
+                <!-- IDE Editor Area -->
+                <div class="ide-editor">
+                    <!-- Tabs Header -->
+                    <div class="h-10 bg-slate-950/80 border-b border-slate-900/60 flex items-center px-4 justify-between">
+                        <div class="flex items-center space-x-4">
+                            <!-- Window Controls -->
+                            <div class="flex items-center space-x-1.5 mr-2" style="display: flex; gap: 6px;">
+                                <span class="rounded-full" style="width: 10px; height: 10px; display: inline-block; background-color: #f43f5e;"></span>
+                                <span class="rounded-full" style="width: 10px; height: 10px; display: inline-block; background-color: #f59e0b;"></span>
+                                <span class="rounded-full" style="width: 10px; height: 10px; display: inline-block; background-color: #10b981;"></span>
+                            </div>
+                            <!-- Active tab badge -->
+                            <div id="ide-active-tab-title" class="flex items-center space-x-2 px-3 py-1.5 bg-slate-900 border border-slate-800 border-b-transparent rounded-t-md text-slate-300">
+                                <span class="w-1.5 h-1.5 rounded-full bg-cyan-500"></span>
+                                <span>system_logic.h</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center space-x-4">
+                            <span class="text-[10px] font-mono text-slate-500">Language: C (C++20 Dialect)</span>
+                        </div>
+                    </div>
+
+                    <!-- IDE Editor Code Viewer -->
+                    <div class="ide-code-viewport scrollbar-thin">
+                        <pre id="ide-code-block" class="text-slate-300 select-all"></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="border-t border-slate-900 bg-slate-950 py-12 text-slate-500 text-xs font-mono mt-auto">
+            <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="space-y-1 text-center md:text-left">
+                    <p>&copy; 2026 Edge-AI quality control. Conveyor Belt Group 6 project.</p>
+                    <p class="text-slate-600 text-[10px]">C++20 standard Core and AVR micro-step motor coordination blueprints.</p>
+                </div>
+                <div class="flex space-x-6 text-slate-400">
+                    <a href="index.html" class="hover:text-emerald-400">Home</a>
+                    <a href="technical.html" class="hover:text-emerald-400">Technical Background</a>
+                    <a href="simulation.html" class="hover:text-emerald-400">Simulation</a>
+                    <a href="team.html" class="hover:text-emerald-400">Our Team</a>
+                    <a href="contact.html" class="hover:text-emerald-400">Contact Us</a>
+                </div>
+            </div>
+        </footer>
+
+    </main>
+</div>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+</body>
+</html>
